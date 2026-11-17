@@ -1,0 +1,12 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateAdvSalvageEquipment
+  name: advanced salvage equipment
+  suffix: Filled
+  description: Contains one advanced plasma cutter and bluespace ore bag.
+  # TODO add contents.
+  components:
+  - type: StorageFill
+   contents:
+   - id: WeaponCutterAdv
+   - id: OreBagOfHolding

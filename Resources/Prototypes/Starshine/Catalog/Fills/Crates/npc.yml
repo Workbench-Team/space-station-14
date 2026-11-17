@@ -1,0 +1,8 @@
+- type: entity
+  id: CrateNPCGondola
+  parent: CrateLivestock
+  components:
+  - type: StorageFill
+    contents:
+      - id: MobGondola
+        amount: 1

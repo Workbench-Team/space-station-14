@@ -2,8 +2,7 @@
 - type: marking
   id: StockingLeftLeg
   bodyPart: LFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -18,8 +17,7 @@
 - type: marking
   id: StockingRightLeg
   bodyPart: RFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -34,8 +32,7 @@
 - type: marking
   id: StockingsBee
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   sprites:
   - sprite: Starshine/Mobs/Customization/socks.rsi
     state: bee_thigh
@@ -43,8 +40,7 @@
 - type: marking
   id: StockingsFishnet
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -57,8 +53,7 @@
 - type: marking
   id: StockingsFurr
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -73,8 +68,7 @@
 - type: marking
   id: StockingsHalloween
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   sprites:
   - sprite: Starshine/Mobs/Customization/socks.rsi
     state: halloween
@@ -82,8 +76,7 @@
 - type: marking
   id: StockingsRainbow
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -96,8 +89,7 @@
 - type: marking
   id: StockingsThin
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -111,8 +103,7 @@
 - type: marking
   id: KneeSocksLeftLeg
   bodyPart: LFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -127,8 +118,7 @@
 - type: marking
   id: KneeSocksRightLeg
   bodyPart: RFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -143,8 +133,7 @@
 - type: marking
   id: KneeSocksBee
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   sprites:
   - sprite: Starshine/Mobs/Customization/socks.rsi
     state: bee_knee
@@ -152,8 +141,7 @@
 - type: marking
   id: KneeSocksRainbow
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -167,8 +155,7 @@
 - type: marking
   id: SocksLeftLeg
   bodyPart: LFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -183,8 +170,7 @@
 - type: marking
   id: SocksRightLeg
   bodyPart: RFoot
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -200,8 +186,7 @@
 - type: marking
   id: PantyhoseFishnet
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:
@@ -214,8 +199,7 @@
 - type: marking
   id: Pantyhose
   bodyPart: RLeg, LLeg
-  markingCategory: Underwear
-  speciesRestriction: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
   coloring:
     default:
       type:

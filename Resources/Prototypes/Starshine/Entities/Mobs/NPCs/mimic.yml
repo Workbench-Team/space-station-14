@@ -1,6 +1,6 @@
 - type: entity
   id: MobMimicBase
-  parent: SimpleMobBase
+  parent: [SimpleMobBase, BaseSlicingRefinableButchering]
   abstract: true
   components:
   - type: Insulated
@@ -60,10 +60,12 @@
       Dead:
         Base: dead
   - type: Bloodstream
-    bloodMaxVolume: 60
-    bloodReagent: liveSlime
-  - type: Butcherable
-    spawned:
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: liveSlime
+        Quantity: 60
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatMimic
   - type: Tool
     speedModifier: 1.5
@@ -159,8 +161,8 @@
         volume: 50
         maxDistance: 100
         pitchscale: 0.5
-  - type: Butcherable
-    spawned:
+  - type: ToolRefinable
+    refineResult:
     - id: FoodMeatMimic
     - id: ClothingMaskStrider
   - type: GhostRole
@@ -168,7 +170,10 @@
     description: ghost-role-information-strider-description
     rules: ghost-role-information-strider-rules
   - type: Bloodstream
-    bloodMaxVolume: 500
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: liveSlime
+        Quantity: 500
   - type: Fixtures
     fixtures:
       fix1:

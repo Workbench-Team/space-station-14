@@ -1,0 +1,20 @@
+- type: entity
+  id: WoodenMedalCase
+  name: wooden medal case
+  description: An antique wooden case for storing things that are dear to you.
+  parent: MedalCase
+  components:
+  - type: Storage
+    grid:
+    - 0,0,3,1
+    whitelist:
+      tags:
+        - Medal
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingNeckBlueShieldMedal
+        - id: ClothingNeckGoldShieldMedal
+        - id: ClothingNeckSilverShieldMedal
+        - id: ClothingNeckBronzeShieldMedal

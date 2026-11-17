@@ -22,39 +22,6 @@
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitBearBase
-  name: head of security's turtleneck
-  description: It's a turtleneck worn by those strong and disciplined enough to achieve the position of Head of Security.
-  components:
-  - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/bearbase.rsi
-  - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/bearbase.rsi
-
-- type: entity
-  parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitBearfbifast
-  name: head of security's turtleneck
-  description: It's a turtleneck worn by those strong and disciplined enough to achieve the position of Head of Security.
-  components:
-  - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/bearfbifast.rsi
-  - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/bearfbifast.rsi
-
-- type: entity
-  parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitBearG99
-  name: head of security's turtleneck
-  description: It's a turtleneck worn by those strong and disciplined enough to achieve the position of Head of Security.
-  components:
-  - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/bearg99.rsi
-  - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuit/bearg99.rsi
-
-- type: entity
-  parent: ClothingUniformBase
   id: ClothingUniformJumpsuitBlueShield
   name: blueshield officer's jumpsuit
   description: It's a blue jumpsuit with some gold markings denoting the rank of "Captain".
@@ -70,12 +37,3 @@
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/blueshield_turtleneck.rsi
-
-- type: entity
-  parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitMiner
-  name: engineering jumpsuit
-  description: If this suit was non-conductive, maybe engineers would actually do their damn job.
-  components:
-  - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuit/mining.rsi

@@ -1,0 +1,10 @@
+- type: entity
+  noSpawn: true
+  parent: BaseTraitorStealObjective
+  id: BlueShieldMedalObjective
+  components:
+  - type: Objective
+    difficulty: 3.5
+  - type: StealCondition
+    stealGroup: ClothingNeckBlueShieldMedal
+    owner: job-name-blueshield

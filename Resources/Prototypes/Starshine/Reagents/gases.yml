@@ -1,0 +1,218 @@
+- type: reagent
+  id: BZ
+  name: reagent-name-bz
+  desc: reagent-desc-bz
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#e69edd"
+  metabolisms:
+    Respiration:
+      effects:
+      - !type:HealthChange
+        minScale: 0.5
+        ignoreResistances: true
+        damage:
+          types:
+            Cellular: 0.005
+      - !type:PopupMessage
+        minScale: 1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        type: Local
+        visualType: Medium
+        messages: [ "effect-sleepy" ]
+        probability: 0.1
+      - !type:MovementSpeedModifier
+        minScale: 1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        walkSpeedModifier: 0.65
+        sprintSpeedModifier: 0.65
+      - !type:ModifyStatusEffect
+        minScale: 1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+          inverted: true
+        effectProto: StatusEffectSeeingRainbow
+        time: 3
+        type: Update
+      - !type:ModifyStatusEffect
+        minScale: 1
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Slime ]
+        effectProto: StatusEffectForcedSleeping
+        time: 3
+        type: Update
+
+- type: reagent
+  id: Pluoxium
+  name: reagent-name-pluoxium
+  desc: reagent-desc-pluoxium
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#0054AA"
+  boilingPoint: -183.0
+  meltingPoint: -218.4
+  metabolisms:
+    Respiration:
+      effects:
+      - !type:Oxygenate
+        factor: 8
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Human, Animal, Rat, Plant ]
+      - !type:ModifyLungGas
+        conditions:
+        - !type:MetabolizerTypeCondition
+          type: [ Vox ]
+          inverted: true
+        ratios:
+          CarbonDioxide: 1.0
+          Pluoxium: -1.0
+
+- type: reagent
+  id: Hydrogen
+  name: reagent-name-hydrogen
+  group: Elements
+  desc: reagent-desc-hydrogen
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#808080"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+
+- type: reagent
+  id: Nitrium
+  name: reagent-name-nitrium
+  desc: reagent-desc-nitrium
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#7E4732"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+  metabolisms:
+    Respiration:
+      effects:
+      - !type:MovementSpeedModifier
+        minScale: 3
+        time: 0.25
+        walkSpeedModifier: 1.5
+        sprintSpeedModifier: 1.5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectStunned
+        time: 1
+        type: Remove
+      - !type:ModifyKnockdown
+        time: 5
+        type: Remove
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectForcedSleeping
+        time: 0
+        type: Set
+      - !type:HealthChange
+        minScale: 9
+        ignoreResistances: true
+        damage:
+          types:
+            Poison: 0.05
+
+- type: reagent
+  id: Healium
+  name: reagent-name-healium
+  desc: reagent-desc-healium
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#d97e7e"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+  metabolisms:
+    Respiration:
+      effects:
+      - !type:ModifyStatusEffect
+        minScale: 2
+        effectProto: StatusEffectForcedSleeping
+        time: 3
+        type: Add
+      - !type:EvenHealthChange
+        minScale: 2
+        ignoreResistances: true
+        damage:
+          Brute: -0.5
+          Burn: -0.5
+          Toxin: -1.25
+
+- type: reagent
+  id: Hyper-Noblium
+  name: reagent-name-hyper-nob
+  desc: reagent-desc-hyper-nob
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#33cccc"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+
+- type: reagent
+  id: Proto-Nitrate
+  name: reagent-name-proto-nitrate
+  desc: reagent-desc-proto-nitrate
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#009933"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+
+- type: reagent
+  id: Zauker
+  name: reagent-name-zauker
+  desc: reagent-desc-zauker
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#1c1a1a"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+  metabolisms:
+    Respiration:
+      effects:
+      - !type:HealthChange
+        minScale: 0.25
+        ignoreResistances: true
+        damage:
+          types:
+            Slash: 0.75
+            Heat: 0.25
+            Poison: 0.25
+            Bloodloss: 0.25
+
+- type: reagent
+  id: Halon
+  name: reagent-name-halon
+  desc: reagent-desc-halon
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#e3574d"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+
+- type: reagent
+  id: Helium
+  name: reagent-name-helium
+  desc: reagent-desc-helium
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#005959"
+  boilingPoint: -253.0
+  meltingPoint: -259.2
+
+- type: reagent
+  id: Anti-Noblium
+  name: reagent-name-anti-nob
+  desc: reagent-desc-anti-nob
+  physicalDesc: reagent-physical-desc-gaseous
+  flavor: bitter
+  color: "#525151"
+  boilingPoint: -253.0
+  meltingPoint: -259.2

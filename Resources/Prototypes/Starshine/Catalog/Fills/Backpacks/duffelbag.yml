@@ -35,13 +35,88 @@
       - id: MagazineShotgunIncendiary
         amount: 1
 
+# - type: entity
+  # parent: ClothingBackpackDuffelSyndicateAmmo
+  # id: ClothingBackpackDuffelSyndicateAmmoCaselessRifleBundle
+  # name: ammo bundle
+  # description: "Reloading! Contains 4 magazines for the C-20r, 4 drums for the Bulldog, and 2 ammo boxes for the L6 SAW."
+  # components:
+  # - type: StorageFill
+    # contents:
+      # - id: MagazineCaselessRifle
+        # amount: 4
+
 - type: entity
-  parent: ClothingBackpackDuffelSyndicateAmmo
-  id: ClothingBackpackDuffelSyndicateAmmoCaselessRifleBundle
-  name: ammo bundle
-  description: "Reloading! Contains 4 magazines for the C-20r, 4 drums for the Bulldog, and 2 ammo boxes for the L6 SAW."
+  parent: WeaponcaseSyndie
+  id: ClothingBackpackDuffelSyndicateFilledCarbine
+  name: M-90gl bundle
+  description: "A versatile battle rifle with an attached grenade launcher (The grenade launcher is not real, it is a dummy)."
   components:
   - type: StorageFill
     contents:
-      - id: MagazineCaselessRifle
-        amount: 4
+      - id: WeaponRifleM90GrenadeLauncher
+      - id: MagazineRifle
+        amount: 2
+
+- type: entity
+  parent: WeaponcaseSyndie
+  id: ClothingBackpackDuffelSyndicateFilledBow
+  name: Bow Bundle
+  description: "Hidden threat: The classic KR51 automatic rifle, bundled with three magazines."
+  components:
+  - type: StorageFill
+    contents:
+      - id: BowCompoundRed
+      - id: ClothingBeltQuiverCompositFilled
+
+- type: entity
+  parent: ClothingBeltQuiverComposit
+  id: ClothingBeltQuiverCompositFilled
+  name: Quiver Composit
+  description: "Hidden threat: The classic KR51 automatic rifle, bundled with three magazines."
+  components:
+  - type: StorageFill
+    contents:
+      - id: ArrowCompound
+        amount: 24
+
+- type: entity
+  parent: WeaponcaseBlueShield
+  id: WeaponCaseAsh9
+  name: case with Ash9
+  description: "Hidden threat: The classic KR51 automatic rifle, bundled with three magazines."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponRifleAsh9
+      - id: MagazineUniversal
+        amount: 2
+      - id: MagazineUniversalShortHv
+      - id: WeaponRevolverRsh18
+
+- type: entity
+  parent: BriefcaseRD
+  id: BriefcaseRDFilled
+  name: case with rd tools
+  description: Full of useful tools
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponPistolCHIMP
+      - id: AnomalyLocator
+#     - id: PinpointerAnomaly
+      - id: AnomalyScannerRD
+      - id: HandTeleporter
+
+- type: entity
+  parent: WeaponcaseBlueShield
+  id: WeaponCaseSaiga
+  name: KR51 bundle
+  description: "Hidden threat: The classic KR51 automatic rifle, bundled with three magazines."
+  components:
+  - type: StorageFill
+    contents:
+      - id: WeaponShotgunSaiga
+      - id: MagazineShotgunSaiga
+        amount: 2
+      - id: WeaponRevolverRsh18

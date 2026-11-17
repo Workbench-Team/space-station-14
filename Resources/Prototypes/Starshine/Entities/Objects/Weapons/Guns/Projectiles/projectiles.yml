@@ -7,7 +7,7 @@
   components:
   - type: Sprite
     noRot: false
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    sprite: Starshine/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
     layers:
     - state: cbbolt
   - type: GatheringProjectile
@@ -38,7 +38,7 @@
   noSpawn: true
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
+    sprite: Starshine/Objects/Weapons/Guns/Projectiles/projectiles_tg.rsi
     layers:
     - state: redtrac
       shader: unshaded

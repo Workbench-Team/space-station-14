@@ -18,19 +18,19 @@
     zeroVisible: false
   - type: Appearance
 
-- type: entity
-  id: MagazineCaselessRifleRubber
-  name: "magazine (.25 caseless rubber)"
-  parent: BaseMagazineCaselessRifle
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgeCaselessRifleRubber
-  - type: Sprite
-    layers:
-    - state: rubber
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
+# - type: entity
+  # id: MagazineCaselessRifleRubber
+  # name: "magazine (.25 caseless rubber)"
+  # parent: BaseMagazineCaselessRifle
+  # components:
+  # - type: BallisticAmmoProvider
+    # proto: CartridgeCaselessRifleRubber
+  # - type: Sprite
+    # layers:
+    # - state: rubber
+      # map: ["enum.GunVisualLayers.Base"]
+    # - state: mag-1
+      # map: ["enum.GunVisualLayers.Mag"]
 
 # Universal
 

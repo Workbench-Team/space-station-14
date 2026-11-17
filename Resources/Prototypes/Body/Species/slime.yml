@@ -36,6 +36,11 @@
     enum.HumanoidVisualLayers.RFoot:
       limit: 1
       required: false
+# Starshine-Changes-Start
+    enum.HumanoidVisualLayers.Underwear:
+      limit: 1
+      required: false
+# Starshine-Changes-End
   appearances:
     enum.HumanoidVisualLayers.Hair:
       layerAlpha: 0.72

@@ -217,6 +217,13 @@
           32:
             sprite: Mobs/Species/Human/displacement.rsi
             state: dwarfism
+# Starshine-Changes-Start
+      Underwear:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Human/displacement.rsi
+            state: dwarfism
+# Starshine-Changes-End
 
 - type: entity
   parent: [ OrganHumanHead, OrganDwarfAppearance ]

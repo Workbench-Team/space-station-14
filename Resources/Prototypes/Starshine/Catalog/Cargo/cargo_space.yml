@@ -1,0 +1,9 @@
+- type: cargoProduct
+  id: SpaceGravityGenerator
+  icon:
+    sprite: Structures/Machines/gravity_generator_mini.rsi
+    state: on
+  product: GravityGeneratorMini
+  cost: 5000
+  category: category: cargoproduct-category-name-space
+  group: market

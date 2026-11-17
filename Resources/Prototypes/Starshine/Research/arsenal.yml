@@ -101,8 +101,8 @@
   id: AdvancedMagazines
   name: research-technology-advanced-magazines
   icon:
-    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Magnum/magnum_smg_mag.rsi
-    state: base
+    sprite: Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_high_capacity_mag.rsi
+    state: base-icon
   discipline: Arsenal
   tier: 2
   cost: 10000

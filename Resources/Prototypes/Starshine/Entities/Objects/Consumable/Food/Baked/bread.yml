@@ -1,0 +1,26 @@
+- type: entity
+  name: butter dog
+  parent: FoodBreadBase
+  id: FoodBreadButterDog
+  description: A very strange hot... butter dog?!
+  components:
+  - type: FlavorProfile
+    flavors:
+      - butter
+      - bread
+  - type: Food
+  - type: Sprite
+    sprite: Starshine/Objects/Consumable/Food/Baked/bread.rsi
+    layers:
+    - state: butterdog
+  - type: Solution
+    solution:
+      maxVol: 45
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 30
+      - ReagentId: Omnizine
+        Quantity: 3
+      - ReagentId: Vitamin
+        Quantity: 2
+# Tastes like bread, butter.

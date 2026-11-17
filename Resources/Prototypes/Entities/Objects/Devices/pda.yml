@@ -954,11 +954,13 @@
        !type:String
        pda-centcom
   - type: PdaBorderColor
+# Starshine-Changes-Start
     borderColor: "#15b115"
     accentHColor: "#dfc910"
     accentVColor: "#dfc910"
   - type: Icon
     state: pda-centcom
+# Starshine-Changes-End
   - type: EntityTableContainerFill
     containers:
       preinstalled-program-container: !type:AllSelector

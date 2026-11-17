@@ -1,0 +1,55 @@
+- type: entity
+  abstract: true
+  parent: MaterialBase
+  id: MaterialStarshineBase
+  components:
+  - type: Sprite
+    sprite: Starshine/Objects/Materials/materials.rsi
+  - type: Item
+    sprite: Starshine/Objects/Materials/materials.rsi
+
+- type: entity
+  parent: MaterialStarshineBase
+  id: MaterialDragonSinew
+  name: dragon sinew
+  suffix: Full
+  components:
+  - type: Material
+  - type: Stack
+    stackType: DragonSinew
+    count: 10
+  - type: Sprite
+    state: dragonsinew
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: MaterialDragonSinew
+  id: MaterialDragonSinew1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialStarshineBase
+  id: MaterialXenoScale
+  name: xeno scale
+  suffix: Full
+  components:
+  - type: Material
+  - type: Stack
+    stackType: XenoScale
+    count: 10
+  - type: Sprite
+    state: alienplate
+  - type: Item
+    size: Normal
+
+- type: entity
+  parent: MaterialXenoScale
+  id: MaterialXenoScale1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1

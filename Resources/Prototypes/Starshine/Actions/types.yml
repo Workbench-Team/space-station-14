@@ -1,0 +1,11 @@
+- type: entity
+  parent: ActionToggleWagging
+  id: ActionToggleWaggingFelinid
+  components:
+  - type: Action
+    itemIconStyle: NoItem
+    useDelay: 1 # Prevents Emote Spam
+  - type: Sprite
+    sprite: Starshine/Mobs/Customization/felinid.rsi
+    layers:
+    - state: tail-wag-icon

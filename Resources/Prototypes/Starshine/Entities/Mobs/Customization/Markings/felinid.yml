@@ -2,8 +2,7 @@
 - type: marking
   id: FelinidEarsDefault
   bodyPart: HeadTop
-  markingCategory: HeadTop
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   coloring:
     default:
       type:
@@ -17,17 +16,16 @@
           !type:SimpleColoring
             color: "#FFAAAA"
   sprites:
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: ears_default_outer
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: ears_default_inner
 
 # All tails
 - type: marking
   id: FelinidTailDefault
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   coloring:
     default:
       type:
@@ -38,14 +36,13 @@
           category: FacialHair
         - !type:SkinColoring
   sprites:
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: tail_default
 
 - type: marking
   id: FelinidTailClassic
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   coloring:
     default:
       type:
@@ -56,15 +53,14 @@
           category: FacialHair
         - !type:SkinColoring
   sprites:
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: tail_classic
 
 # Animated
 - type: marking
   id: FelinidTailDefaultAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: []
+  groupWhitelist: []
   coloring:
     default:
       type:
@@ -75,14 +71,13 @@
           category: FacialHair
         - !type:SkinColoring
   sprites:
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: tail_default_wagging
 
 - type: marking
   id: FelinidTailClassicAnimated
   bodyPart: Tail
-  markingCategory: Tail
-  speciesRestriction: []
+  groupWhitelist: []
   coloring:
     default:
       type:
@@ -93,16 +88,15 @@
           category: FacialHair
         - !type:SkinColoring
   sprites:
-  - sprite: Mobs/Customization/felinid.rsi
+  - sprite: Starshine/Mobs/Customization/felinid.rsi
     state: tail_classic_wagging
 
 # None
 - type: marking
   id: FelinidEarsNone
   bodyPart: HeadTop
-  markingCategory: HeadTop
   forcedColoring: true
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   sprites:
   - sprite: Mobs/Customization/masking_helpers.rsi
     state: none
@@ -110,9 +104,8 @@
 - type: marking
   id: FelinidTailNone
   bodyPart: Tail
-  markingCategory: Tail
   forcedColoring: true
-  speciesRestriction: [Felinid]
+  groupWhitelist: [Felinid]
   sprites:
   - sprite: Mobs/Customization/masking_helpers.rsi
     state: none

@@ -32,6 +32,11 @@
     enum.HumanoidVisualLayers.RLeg:
       limit: 1
       required: false
+# Starshine-Changes-Start
+    enum.HumanoidVisualLayers.Underwear:
+      limit: 1
+      required: false
+# Starshine-Changes-End
 
 - type: entity
   parent: BaseSpeciesAppearance

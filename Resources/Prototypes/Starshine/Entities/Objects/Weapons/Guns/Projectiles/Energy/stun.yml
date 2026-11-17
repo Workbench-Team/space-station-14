@@ -1,0 +1,19 @@
+- type: entity
+  name : disabler bolt
+  id: BulletDisablerX01
+  parent: BulletDisabler
+  noSpawn: true
+  components:
+  - type: Fixtures
+    fixtures:
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.2"
+        hard: false
+        mask:
+        - Opaque
+      fly-by: *flybyfixture
+  - type: Reflective
+    reflective:
+    - Energy

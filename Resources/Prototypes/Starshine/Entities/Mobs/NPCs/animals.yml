@@ -1,6 +1,6 @@
 - type: entity
   name: gondola
-  parent: SimpleMobBase
+  parent: [SimpleMobBase, BaseSlicingRefinableButchering]
   id: MobGondola
   description: Gondola.
   components:
@@ -30,10 +30,10 @@
         Base: gondola_dead
       Dead:
         Base: gondola_dead
-  - type: Butcherable
-    spawned:
-    - id: FoodMeatGondola
       amount: 1
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodMeatGondola
   - type: InteractionPopup
     successChance: 0.8
     interactSuccessString: petting-success-bear

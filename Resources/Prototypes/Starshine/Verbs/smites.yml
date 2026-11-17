@@ -1,0 +1,25 @@
+- type: adminVerb
+  id: AdminSmiteMoth
+  categoryPrototype: Smite
+  name: admin-smite-moth-species-swap-name
+  description: admin-smite-moth-species-swap-description
+  icon:
+    sprite: Objects/Fun/Plushies/moth.rsi
+    state: icon
+  effects:
+  - !type:Polymorph
+    prototype: AdminMothSmite
+    force: true
+
+- type: adminVerb
+  id: AdminSmiteFelinid
+  categoryPrototype: Smite
+  name: admin-smite-felinid-species-swap-name
+  description: admin-smite-felinid-species-swap-description
+  icon:
+    sprite: Starshine/Objects/Fun/toy_shlepa.rsi
+    state: icon
+  effects:
+  - !type:Polymorph
+    prototype: AdminFelinidSmite
+    force: true
