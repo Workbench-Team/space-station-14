@@ -96,11 +96,6 @@
   Commands:
   - listplayers
 
-- Flags: FUN
-  Commands:
-  - tippy
-  - tip
-
 - Flags: SERVER
   Commands:
   - delete
@@ -136,7 +131,8 @@
   - fuck
   - replay_recording_start
   - replay_recording_stop
-  - resave
+  - transfer_test
+  - resave # Starshine-Changes
 
 - Flags: QUERY
   Commands:
@@ -146,4 +142,5 @@
 
 - Commands:
   - "|"
+  - loglevel
   - oldhelp

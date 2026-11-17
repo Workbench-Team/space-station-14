@@ -67,6 +67,8 @@ namespace Content.Client.Access.UI
 
         public void UpdateState(IPrototypeManager protoManager, AccessOverriderBoundUserInterfaceState state)
         {
+            PrivilegedIdGrid.Visible = state.ShowPrivilegedIdGrid;
+
             UpdatePrivilegedIdText(state);
             UpdateTargetLabel(state);
 
@@ -106,6 +108,11 @@ namespace Content.Client.Access.UI
             if (state.MissingPrivilegesList?.Length > 0)
             {
                 hasMissingPrivileges = true;
+
+                MissingPrivilegesLabel.Text = state.ShowPrivilegedIdGrid ?
+                    Loc.GetString("access-overrider-window-missing-privileges") :
+                    Loc.GetString("access-overrider-window-missing-privileges-no-id");
+
                 UpdateMissingPrivilegesText(protoManager, state.MissingPrivilegesList);
             }
             else if (state is { HasRequiredAlertAccess: false, AlertAccessRequired.Length: > 0 })
@@ -145,7 +152,6 @@ namespace Content.Client.Access.UI
         {
             var localizedPrivileges = GetLocalizedPrivileges(protoManager, missingPrivileges);
 
-            MissingPrivilegesLabel.Text = Loc.GetString("access-overrider-window-missing-privileges");
             MissingPrivilegesText.Text = string.Join(", ", localizedPrivileges);
             AlertAccessMissingPrivilegesLabel.Text = Loc.GetString("access-overrider-window-alert-access-missing-privileges");
         }

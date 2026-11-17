@@ -6,8 +6,10 @@
   suffix: Chameleon
   components:
     - type: Tag
-      tags:
-        - Clothing # ignore "WhitelistChameleon" tag
+      tags: # ignore "WhitelistChameleon" tag
+      - Clothing # Starshine | Makes it fittable for garment bags
+      - ClothMade
+      - Recyclable
     - type: Sprite
       sprite: Clothing/Hands/Gloves/Color/black.rsi
     - type: Clothing

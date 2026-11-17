@@ -1,0 +1,57 @@
+- type: entity
+  parent: BaseBullet
+  id: BulletCaselessRifle
+  categories: [ HideSpawnMenu ]
+  name: bullet (.25 caseless)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 19
+
+- type: entity
+  parent: BaseBulletPractice
+  id: BulletCaselessRiflePractice
+  categories: [ HideSpawnMenu ]
+  name: bullet (.25 caseless practice)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 2
+
+## Starshine
+
+- type: entity
+  id: BulletCaselessRifleRubber
+  name: bullet (.25 caseless rubber)
+  parent: BaseBulletRubber
+  noSpawn: true
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 3
+
+- type: entity
+  id: BulletUniversalPT1
+  name: bullet (12.7 rifle)
+  parent: BaseBullet
+  noSpawn: true
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 28
+
+- type: entity
+  id: BulletUniversalVPS
+  name: bullet (12.7 rifle armor-piercing)
+  parent: BaseBullet
+  noSpawn: true
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 19
+    ignoreResistances: true

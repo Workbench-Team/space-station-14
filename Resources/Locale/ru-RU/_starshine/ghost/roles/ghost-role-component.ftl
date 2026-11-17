@@ -56,6 +56,11 @@ ghost-role-information-mimic-greytide-name = ассистент-мимик
 ghost-role-information-mimic-greytide-description = Вы - одна из самых страшных и загадочных вещей из тех. тоннелей.
 ghost-role-information-mimic-greytide-rules = Вы - антагонист, убивайте и охотьтесь на экипаж.
 
+ghost-role-information-centcom-intern-name = Интерн ЦентКома
+ghost-role-information-centcom-intern-description = Выполните положенную на вас задачу, и надейтесь что вас наконец-то покормят.
+ghost-role-information-centcom-intern-leader-name = Старший Интерн ЦентКома
+ghost-role-information-centcom-intern-leader-description = Управляйте интернами, чтобы те выполнили поставленную задачу, и не схватили себе еды.
+
 ghost-role-information-xenomorph-hunter-name = Ксеноморф охотник
 ghost-role-information-xenomorph-hunter-description = Вы - ксеноморф охотник. Вы - идеальный организм, созданный лишь для одной цели - убивать!
 ghost-role-information-xenomorph-hunter-rules = Вы - антагонист, убивайте и охотьтесь на экипаж, старайтесь устравивать засады и не лезть в открытый бой.

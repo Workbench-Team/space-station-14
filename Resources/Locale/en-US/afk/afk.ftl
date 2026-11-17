@@ -1,5 +1,7 @@
-afk-system = AFK System
-afk-system-kick-warning = You will be kicked for being AFK soon!
-afk-system-button-im-here = I'm here.
-afk-system-button-im-here-timer = I'm here. ({$time}s)
-afk-system-kick-reason = You were kicked for being AFK!
+afk-system-afk-warning = You have been marked AFK. Confirm you are still there within {$seconds} seconds or you will be disconnected.
+afk-system-kick-reason = Disconnected for being AFK.
+
+afk-confirm-window-title = AFK Check
+afk-confirm-window-prompt = You have been marked AFK.
+afk-confirm-window-seconds = Time remaining: {$seconds}s
+afk-confirm-window-confirm = I'm here

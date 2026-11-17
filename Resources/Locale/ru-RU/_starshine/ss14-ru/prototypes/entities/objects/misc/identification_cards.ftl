@@ -6,3 +6,5 @@ ent-CentcomInternIDCard = ID карта интерна ЦентКома
     .desc = { ent-IDCardStandard.desc }
 ent-BlueShieldIDCard = ID карта офицера синего щита
     .desc = { ent-IDCardStandard.desc }
+ent-MinerIDCard = ID карта шахтера
+    .desc = { ent-IDCardStandard.desc }

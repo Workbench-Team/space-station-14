@@ -1,3 +1,6 @@
+ent-SuitStorageCentcom = { ent-SuitStorageBase }
+    .suffix = Центком
+    .desc = { ent-SuitStorageBase.desc }
 ent-SuitStorageCentcomConsultant = { ent-SuitStorageBase }
     .suffix = Консультант Центком
     .desc = { ent-SuitStorageBase.desc }

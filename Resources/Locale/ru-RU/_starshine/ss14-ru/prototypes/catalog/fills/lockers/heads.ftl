@@ -1,0 +1,9 @@
+ent-LockerBlueShieldFilled = { ent-LockerBlueShield }
+    .desc = { ent-LockerBlueShield.desc }
+    .suffix = Заполненный
+ent-LockerCentcomConsultantFilled = { ent-LockerCentcomConsultant }
+    .desc = { ent-LockerCentcomConsultant.desc }
+    .suffix = Заполненный
+ent-LockerCentcomConsultantFilledHardsuit = { ent-LockerCentcomConsultant }
+    .desc = { ent-LockerCentcomConsultant.desc }
+    .suffix = Заполненный, Скафандр

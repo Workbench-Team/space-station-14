@@ -8,8 +8,7 @@ using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
-using Content.Shared.Popups;
-using Content.Shared.Starshine.Access.Components;
+using Content.Shared.Starshine.Access.Components; // Starshine-AccessOnAlert
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
@@ -22,15 +21,15 @@ using static Content.Shared.Access.Components.AccessOverriderComponent;
 namespace Content.Server.Access.Systems;
 
 [UsedImplicitly]
-public sealed class AccessOverriderSystem : SharedAccessOverriderSystem
+public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterface = default!;
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-    [Dependency] private readonly PopupSystem _popupSystem = default!;
-    [Dependency] private readonly SharedAudioSystem _audioSystem = default!;
-    [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
+    [Dependency] private UserInterfaceSystem _userInterface = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private ISharedAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedInteractionSystem _interactionSystem = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private SharedAudioSystem _audioSystem = default!;
+    [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
 
     public override void Initialize()
     {
@@ -124,12 +123,14 @@ public sealed class AccessOverriderSystem : SharedAccessOverriderSystem
             targetLabel = Loc.GetString("access-overrider-window-target-label") + " " + Comp<MetaDataComponent>(component.TargetAccessReaderId).EntityName;
             targetLabelColor = Color.White;
 
-            if (TryComp<AccessOnAlertComponent>(accessReader, out var alertComp)) // Starshine-AccessOnAlert
+            // Starshine-AccessOnAlert-Start
+            if (TryComp<AccessOnAlertComponent>(accessReader, out var alertComp))
             {
                 hasAlertAccess = true;
                 addedAlertAccess = ConvertAccessHashSetsToList(alertComp.AddedAlertAccesses).ToArray();
                 lockedAlertAccess = ConvertAccessHashSetsToList(alertComp.LockedAlertAccesses).ToArray();
             }
+            // Starshine-AccessOnAlert-End
 
             if (!_accessReader.GetMainAccessReader(accessReader, out var accessReaderEnt))
                 return;
@@ -158,17 +159,18 @@ public sealed class AccessOverriderSystem : SharedAccessOverriderSystem
         newState = new AccessOverriderBoundUserInterfaceState(
             component.PrivilegedIdSlot.HasItem,
             PrivilegedIdIsAuthorized(uid, component),
-            hasAlertAccess, // Starshine-AccessOnAlert
-            HasRequiredAccessForAlertAccess(component, false), // Starshine-AccessOnAlert
-            component.AlertAccessRequired.ToArray(), // Starshine-AccessOnAlert
-            addedAlertAccess, // Starshine-AccessOnAlert
-            lockedAlertAccess, // Starshine-AccessOnAlert
+            hasAlertAccess, // Starshine-AccessOnAlert-Start
+            HasRequiredAccessForAlertAccess(component, false),
+            component.AlertAccessRequired.ToArray(),
+            addedAlertAccess,
+            lockedAlertAccess, // Starshine-AccessOnAlert-End
             currentAccess,
             possibleAccess,
             missingAccess,
             privilegedIdName,
             targetLabel,
-            targetLabelColor);
+            targetLabelColor,
+            component.ShowPrivilegedId);
 
         _userInterface.SetUiState(uid, AccessOverriderUiKey.Key, newState);
     }
@@ -202,16 +204,26 @@ public sealed class AccessOverriderSystem : SharedAccessOverriderSystem
         if (!PrivilegedIdIsAuthorized(uid, component))
             return;
 
+        // Starshine-AlertOnAccess-Start: Commented upstream code
+        /*
+        if (!_interactionSystem.InRangeUnobstructed(player, component.TargetAccessReaderId))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("access-overrider-out-of-range"), player, player);
+            */
+            // Starshine-AlertOnAccess-End: Commented upstream code
+
         if (IsOutOfRangePopup(player, player, component.TargetAccessReaderId)) // Starshine-modified
             return;
 
         var validateEv = new AccessOverriderValidateModifyEvent(component.TargetAccessReaderId, newAccessList);
         RaiseLocalEvent(component.TargetAccessReaderId, validateEv);
 
+        // Starshine-AccessOnAlert-Start
         if (validateEv.Cancelled)
         {
             _popupSystem.PopupCursor(Loc.GetString("access-overrider-validation-cancelled", ("reason", validateEv.CancelReason ?? "access-overrider-validation-cancelled-reason-unknown")), player);
             _audioSystem.PlayPvs(component.DenialSound, uid);
+            // Starshine-AccessOnAlert-End
             return;
         }
 

@@ -1,0 +1,12 @@
+ent-KvassTank = КВАС
+    .desc = Прохладный освежающий напиток с привкусом социализма.
+    .suffix = Пустой
+ent-KvassTankFull = { ent-KvassTank }
+    .suffix = Полный
+    .desc = { ent-KvassTank.desc }
+ent-BeerKeg = ПИВО
+    .desc = Напиток древней расы как-то связанной с древними чешуйчатыми.
+    .suffix = Пустой
+ent-BeerKegFull = { ent-BeerKeg }
+    .suffix = Полный
+    .desc = { ent-BeerKeg.desc }

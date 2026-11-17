@@ -1,19 +1,13 @@
-ent-BriefcaseBase = { ent-BaseItem }
+ent-BriefcaseBase = { ent-BaseStorageItem }
     .desc = Пригодится для переноски предметов в руках.
-ent-BriefcaseBrown = коричневый дипломат
-    .desc = Удобный дипломат.
+ent-BriefcaseBrown = коричневый чемодан
+    .desc = { ent-BriefcaseBase.desc }
 ent-BriefcaseSyndie = { ent-BriefcaseBrown }
     .desc = { ent-BriefcaseBrown.desc }
     .suffix = Синдикат, Пустой
-
-## Starshine
-
-ent-BriefcaseRD = научный кейс
-    .desc = Удобен для научного оборудования.
-    .suffix = НР, Пустой
-ent-WeaponcaseBlueShield = оружейный кейс
-    .desc = Удобен для переноски оружия.
-    .suffix = ОСЩ, Пустой
-ent-MysteryWeaponBox = заблокированный ящик с оружием
-    .desc = Содержит один из двух наборов с оружием и гарантированный скафандр офицера синего щита.
-    .suffix = ОСЩ, Случайный
+ent-BriefcaseWeapon = защищённый оружейный кейс
+    .desc = Пригодится начинающим наемникам, независимо от того, сражаетесь ли вы за компанию, нацию или кого-то еще. Или просто готовите очень большой омлет.
+    .suffix = Оружие, Пустой
+ent-BriefcaseWeaponSmall = { ent-BriefcaseWeapon }
+    .desc = { ent-BriefcaseWeapon.desc }
+    .suffix = Оружие, Малый, Пустой
