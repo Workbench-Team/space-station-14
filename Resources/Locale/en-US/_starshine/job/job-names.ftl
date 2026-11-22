@@ -1,5 +1,4 @@
 job-name-blueshield = BlueShield Officer
-job-name-brigmedic = Brigmedic
 job-name-miner = Miner
 job-name-shuttle-pilot = Shuttle Pilot
 
