@@ -1,14 +1,16 @@
 - type: entity
   name: honey pie
-  parent: FoodCakeBase
+  parent: [FoodCakeBase, BaseSlicingRefinableFood]
   id: FoodCakeHoneyPie
   description: A sweet gourmet dessert with a rich flavor.
   components:
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/honeypie.rsi
     state: honeypie
-  - type: SliceableFood
-    slice: FoodCakeHoneyPieSlice
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodCakeHoneyPieSlice
+      amount: 8
   - type: Tag
     tags:
     - Cake
@@ -23,7 +25,3 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/honeypie.rsi
     state: honeypie-slice
-  - type: Tag
-    tags:
-    - Cake
-    - Slice

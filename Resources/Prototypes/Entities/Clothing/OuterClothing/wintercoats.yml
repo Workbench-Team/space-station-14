@@ -366,6 +366,12 @@
       toggleable-clothing: !type:ContainerSlot { }
       storagebase: !type:Container
         ents: [ ]
+## Starshine-Changes-Start
+  - type: Tag
+    tags:
+    - Clothing
+    - WhitelistChameleon
+## Starshine-Changes-End
 ##########################################################
 
 - type: entity
@@ -730,6 +736,12 @@
       toggleable-clothing: !type:ContainerSlot { }
       storagebase: !type:Container
         ents: [ ]
+## Starshine-Changes-Start
+  - type: Tag
+    tags:
+    - Clothing
+    - WhitelistChameleon
+## Starshine-Changes-End
 ################################################################
 
 - type: entity

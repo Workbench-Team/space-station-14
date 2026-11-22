@@ -1,7 +1,7 @@
 - type: cargoProduct
   id: FoodCrateKvassTank
   icon:
-    sprite: Structures/Storage/kvass.rsi
+    sprite: Starshine/Structures/Storage/kvass.rsi
     state: kvass
   product: KvassTankFull
   cost: 2000
@@ -11,7 +11,7 @@
 - type: cargoProduct
   id: FoodCrateBeerKeg
   icon:
-    sprite: Structures/Storage/beerkeg.rsi
+    sprite: Starshine/Structures/Storage/beerkeg.rsi
     state: beerkeg
   product: BeerKegFull
   cost: 1500

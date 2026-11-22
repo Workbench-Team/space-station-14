@@ -323,7 +323,7 @@
     - MechEquipment
 # Starshine-start
     - Modsuits
-    - MechPartsAdvanced
+    #- MechPartsAdvanced
 # Starshine-end
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist

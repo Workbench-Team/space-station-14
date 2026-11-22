@@ -12,4 +12,4 @@
     sprite: Clothing/Eyes/Glasses/ninjavisor.rsi
     quickEquip: true
     slots: [ Eyes ]
-  - type: PNV
+  # - type: PNV

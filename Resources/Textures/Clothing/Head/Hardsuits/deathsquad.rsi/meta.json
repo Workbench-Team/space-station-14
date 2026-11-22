@@ -14,6 +14,9 @@
             "name": "icon-unshaded"
         },
         {
+            "name": "light-overlay"
+        },
+        {
             "name": "equipped-head",
             "directions": 4
         },

@@ -8,6 +8,8 @@
 - type: typingIndicator
   id: defaultUnshaded
   typingState: default0
+  questionState: default1
+  exclamationState: default2
   idleState: default3
   shader: unshaded
 
@@ -129,5 +131,7 @@
 - type: typingIndicator
   id: vulpkanin
   typingState: vulpkanin0
+  questionState: vulpkanin1
+  exclamationState: vulpkanin2
   idleState: vulpkanin3
   offset: 0, 0.125

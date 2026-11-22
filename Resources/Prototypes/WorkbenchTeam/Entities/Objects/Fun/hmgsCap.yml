@@ -7,14 +7,10 @@
     deleteOnSpawn: true
     proto: BulletCap
 
-
-
-
-
 - type: entity
   name: MiniJoke
   id: WeaponMinigunJoke
-  parent: ToyGunBase
+  parent: BaseToyGun
   description: Vzzzzzt! Rahrahrahrah! Vrrrrr! IT'S A JOKE, STOP
   components:
   - type: Sprite

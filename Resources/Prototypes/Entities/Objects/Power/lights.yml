@@ -60,14 +60,16 @@
   - type: ToolRefinable
     refineResult:
     - id: SheetGlass1
-  - type: SolutionContainerManager
-    solutions:
-      glowstick:
-        reagents:
-          - ReagentId: Nitrogen
-            Quantity: 15
+# Starshine-Changes-Start
+  - type: Solution
+    id: Glowstick
+    solution:
+      reagents:
+      - ReagentId: Nitrogen
+        Quantity: 15
   - type: Extractable
-    grindableSolutionName: glowstick
+    grindableSolutionName: Glowstick
+# Starshine-Changes-End
 
 - type: entity
   abstract: true

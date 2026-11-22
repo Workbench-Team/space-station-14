@@ -5,7 +5,7 @@
   suffix: Empty
   components:
     - type: Sprite
-      sprite: Structures/Storage/kvass.rsi
+      sprite: Starshine/Structures/Storage/kvass.rsi
       state: kvass
 
 - type: entity
@@ -13,12 +13,11 @@
   id: KvassTankFull
   suffix: Full
   components:
-  - type: SolutionContainerManager
-    solutions:
-      tank:
-        reagents:
-        - ReagentId: Kvass
-          Quantity: 1500
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Kvass
+        Quantity: 960
   - type: ExaminableSolution
     solution: tank
   - type: ReagentTank

@@ -4,7 +4,7 @@
   suffix: CentralCommand
   components:
   - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/centcom.rsi
+    sprite: Structures/Doors/Airlocks/Standard/centcomm-base.rsi
   - type: WiresPanelSecurity
     securityLevel: maxSecurity
   - type: Wires
@@ -17,7 +17,7 @@
   suffix: CentralCommand, Hatch
   components:
   - type: Sprite
-    sprite: Structures/Doors/Airlocks/Standard/hatch.rsi
+    sprite: Structures/Doors/Airlocks/Standard/airlock-hatch.rsi
   - type: WiresPanelSecurity
     securityLevel: maxSecurity
   - type: Wires

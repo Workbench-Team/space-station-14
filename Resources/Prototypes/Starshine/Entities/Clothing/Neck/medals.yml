@@ -49,4 +49,5 @@
       - Medal
       - HighRiskItem
   - type: StealTarget
-    stealGroup: ClothingNeckBlueShieldMedal
+    stealGroup:
+    - ClothingNeckBlueShieldMedal

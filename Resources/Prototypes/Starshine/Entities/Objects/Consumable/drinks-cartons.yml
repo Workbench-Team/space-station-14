@@ -14,12 +14,11 @@
   name: apple juice
   description: Juice release 3023, fresh acid-pressed, with added apple seed extract and donk flavours.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceApple
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceApple
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -32,12 +31,11 @@
   name: carrot juice
   description: Rich in vitamin A and has an unusual flavour. People working at terminals are their main customers.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceCarrot
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceCarrot
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -50,12 +48,11 @@
   name: berry juice
   description: A favourite juice of the sweet tooth, what a pity that its production has fallen off due to the decreasing number of consumers in NT stations. However, it is said that a special ingredient allows them to stay in the market and sell more than half of the product to unknown sectors.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceBerry
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceBerry
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -68,12 +65,11 @@
   name: banana juice
   description: Taste the flavour of banana juice! Become a clown! Become robust!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceBanana
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceBanana
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -86,16 +82,15 @@
   name: syndicate juice
   description: Space Weapon Juice is a drink that will become the secret weapon of every syndicate agent. Its bright flavour combines with notes of exotic spices to create an explosive taste experience that can energise you for the most challenging missions. Every drop of this juice is a charge of adrenaline, ready to inspire feats and victories.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Stimulants
-          Quantity: 5
-        - ReagentId: DoctorsDelight
-          Quantity: 25
-        - ReagentId: Tricordrazine
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Stimulants
+        Quantity: 5
+      - ReagentId: DoctorsDelight
+        Quantity: 25
+      - ReagentId: Tricordrazine
+        Quantity: 20
   - type: Sprite
     layers:
       - state: icon
@@ -108,12 +103,11 @@
   name: weh juice
   description: For Lizards 3 years and older!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceThatMakesYouWeh
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceThatMakesYouWeh
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -127,12 +121,11 @@
   description: The more you gaze into the juice, the more you want to close that examine window. Wait, examine window?
   suffix: DO NOT MAP, Admeme
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: MuteToxin
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -145,12 +138,11 @@
   name: moff juice
   description: Recommended by all moffs. Bzzzz!
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceThatMakesYouBuzz
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceThatMakesYouBuzz
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -163,12 +155,11 @@
   name: watermelon juice
   description: This is an amazing drink that combines the sweetness of ripe watermelon and the mysterious energy of the cosmos. Its bright red colour reminds of the beauty of the red planets, and the sweet taste of watermelon gives a feeling of summer sunshine and freshness.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceWatermelon
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceWatermelon
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon
@@ -181,18 +172,17 @@
   name: sec juice
   description: This is a refreshing and invigorating juice specially formulated for security and safety services. The unique combination of natural ingredients helps maintain high levels of alertness and energy throughout the day.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: Bicaridine
-          Quantity: 3
-        - ReagentId: Tricordrazine
-          Quantity: 7
-        - ReagentId: Nutriment
-          Quantity: 20
-        - ReagentId: Saline
-          Quantity: 20
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 3
+      - ReagentId: Tricordrazine
+        Quantity: 7
+      - ReagentId: Nutriment
+        Quantity: 20
+      - ReagentId: Saline
+        Quantity: 20
   - type: Sprite
     layers:
       - state: icon
@@ -205,12 +195,11 @@
   name: strawberry juice
   description: 
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        reagents:
-        - ReagentId: JuiceStrawberry
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: JuiceStrawberry
+        Quantity: 50
   - type: Sprite
     layers:
       - state: icon

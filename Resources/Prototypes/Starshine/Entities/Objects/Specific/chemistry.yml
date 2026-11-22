@@ -18,14 +18,11 @@
     closeable: true
     closeSound:
       collection: bottleCloseSounds
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 50
   - type: Appearance
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: Inflatable
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:
@@ -57,16 +54,12 @@
   
 - type: entity
   name: large bottle
-  parent: ChemistryBottleBase
+  parent: [ChemistryBottleBase, SolutionNormal]
   description: Used to contain a large amount of chemicals or solutions.
   id: LargeBottle
   components:
   - type: Sprite
     sprite: Starshine/Objects/Specific/Chemistry/bottle_large.rsi
-  - type: SolutionContainerManager
-    solutions:
-      beaker:
-        maxVol: 100
   - type: PhysicalComposition
     materialComposition:
       Plastic: 100

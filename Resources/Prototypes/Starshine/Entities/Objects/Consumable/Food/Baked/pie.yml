@@ -1,7 +1,7 @@
 #tofu pie
 - type: entity
   name: tofu pie
-  parent: FoodPieBase
+  parent: [FoodPieBase, BaseSlicingRefinableFood]
   id: FoodPieTofu
   description: Meatless, but still delicious!
   components:
@@ -11,11 +11,10 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/tofupie.rsi
     state: tofupie
-  - type: SliceableFood
-    slice: FoodPieTofuSlice
-  - type: Tag
-    tags:
-    - Pie
+  - type: ToolRefinable
+    refineResult:
+    - id: FoodPieTofuSlice
+      amount: 8
 
 - type: entity
   name: slice of tofu pie
@@ -29,7 +28,3 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/tofupie.rsi
     state: tofupie-slice
-  - type: Tag
-    tags:
-    - Pie
-    - Slice

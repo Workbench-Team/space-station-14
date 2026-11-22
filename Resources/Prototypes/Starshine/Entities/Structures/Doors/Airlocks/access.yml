@@ -4,7 +4,7 @@
   suffix: External, Shuttle Pilot, Glass, Docking
   components:
   - type: GridFill
-    path: /Maps/Shuttles/ferryman.yml
+    path: /Maps/Starshine/Shuttles/ferryman.yml
 
 - type: entity
   parent: AirlockGlassShuttle

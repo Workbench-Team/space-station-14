@@ -30,7 +30,6 @@
         Base: gondola_dead
       Dead:
         Base: gondola_dead
-      amount: 1
   - type: ToolRefinable
     refineResult:
     - id: FoodMeatGondola

@@ -39,12 +39,12 @@
     - Pipes
     - GasCanisters
 # Starshine-start
-  - type: SolutionContainerManager
-    solutions:
-      gasanalyser:
-        reagents:
-        - ReagentId: Mercury
-          Quantity: 15
+  - type: Solution
+    id: GasAnalyser
+    solution:
+      reagents:
+      - ReagentId: Mercury
+        Quantity: 15
   - type: Extractable
-    grindableSolutionName: gasanalyser
+    grindableSolutionName: GasAnalyser
 # Starshine-end

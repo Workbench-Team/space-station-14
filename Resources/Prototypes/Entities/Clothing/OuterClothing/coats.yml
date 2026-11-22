@@ -97,6 +97,12 @@
     sprite: Clothing/OuterClothing/Coats/hos_trenchcoat.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/hos_trenchcoat.rsi
+## Starshine-Changes-Start
+  - type: Tag
+    tags:
+    - Clothing
+    - WhitelistChameleon
+## Starshine-Changes-End
 
 - type: entity
   parent: ClothingOuterJacketToggleableBase
@@ -320,6 +326,12 @@
     sprite: Clothing/OuterClothing/Coats/warden.rsi
   - type: Clothing
     sprite: Clothing/OuterClothing/Coats/warden.rsi
+## Starshine-Changes-Start
+  - type: Tag
+    tags:
+    - Clothing
+    - WhitelistChameleon
+## Starshine-Changes-End
 
 - type: entity
   parent: ClothingOuterStorageBase

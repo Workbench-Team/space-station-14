@@ -31,7 +31,7 @@
     - id: Flare
     - id: FoodTinMRE
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel:: reagent-name-nitrogen
 
 - type: entity
   name: survival box
@@ -66,4 +66,4 @@
     - id: EmergencyMedipen
     - id: FoodTinMRE
   - type: Label
-    currentLabel: reagent-name-nitrogen
+    localizedLabel:: reagent-name-nitrogen

@@ -428,7 +428,7 @@
   - type: Appearance
 
 - type: entity
-  parent: [ClothingBeltStorageBase, ContentsExplosionResistanceBase, BaseSecurityContraband, ClothingBeltWeaponSlotLight] # Starshine-Changes: ClothingBeltWeaponSlotLight
+  parent: [ClothingBeltWeaponSlotLight, ClothingBeltStorageBase, ContentsExplosionResistanceBase, BaseSecurityContraband] # Starshine-Changes: ClothingBeltWeaponSlotLight
   id: ClothingBeltSecurity
   name: security belt
   description: Can hold security gear like handcuffs and flashes.
@@ -452,6 +452,7 @@
       - CombatKnife
       - HandGrenade
       - Stunbaton
+      - Telebaton
       components:
       - FlashOnTrigger
       - SmokeOnTrigger
@@ -473,6 +474,10 @@
         whitelist:
           tags:
           - Stunbaton
+      telescopicbaton:
+        whitelist:
+          tags:
+          - Telebaton
       tear_gas_grenade:
         whitelist:
           components:

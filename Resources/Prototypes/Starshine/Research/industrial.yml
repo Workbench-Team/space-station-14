@@ -1,20 +1,20 @@
 # Tier 2
 
-- type: technology
-  id: ClarkKSG
-  name: research-technology-clarke-aplu
-  icon:
-    sprite: Objects/Specific/Mech/mecha.rsi
-    state: clarke
-  discipline: Industrial
-  tier: 2
-  cost: 7500
-  recipeUnlocks:
-  - ClarkLArm
-  - ClarkLLeg
-  - ClarkRLeg
-  - ClarkRArm
-  - ClarkHarness
+# - type: technology
+  # id: ClarkKSG
+  # name: research-technology-clarke-aplu
+  # icon:
+    # sprite: Objects/Specific/Mech/mecha.rsi
+    # state: clarke
+  # discipline: Industrial
+  # tier: 2
+  # cost: 7500
+  # recipeUnlocks:
+  # - ClarkLArm
+  # - ClarkLLeg
+  # - ClarkRLeg
+  # - ClarkRArm
+  # - ClarkHarness
 
 # Tier 3
 

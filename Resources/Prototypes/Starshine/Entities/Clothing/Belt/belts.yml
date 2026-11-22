@@ -10,14 +10,88 @@
     sprite: Clothing/Belt/miningwebbing.rsi
 
 - type: entity
-  parent: ClothingBeltQuiverBase
+  parent: ClothingBeltQuiver
   id: ClothingBeltQuiverComposit
   name: composit quiver
   description: Can hold up to 24 arrows, and fits snug around your waist.
   components:
+  - type: Item
+    size: Large
   - type: Storage
     grid:
     - 0,0,11,3
     whitelist:
       tags:
       - ArrowBaseCompound
+
+- type: entity
+  parent: [ClothingBeltWeaponSlotLight, ClothingBeltStorageBase]
+  id: ClothingBeltMedSec
+  name: medical-security belt
+  description: A belt with a fastener for medical and security equipment.
+  components:
+  - type: Sprite
+    sprite: Starshine/Clothing/Belt/universalslim.rsi
+  - type: Clothing
+    sprite: Starshine/Clothing/Belt/universalslim.rsi
+  - type: Storage
+    whitelist:
+      tags:
+      - Wrench
+      - CigPack
+      - Radio
+      - HolofanProjector
+      - HolosignProjector
+      - Bottle
+      - Spray
+      - Brutepack
+      - Bloodpack
+      - Gauze
+      - Ointment
+      - PillCanister
+      - DiscreteHealthAnalyzer
+      - Taser
+      - SecBeltEquip
+      - Stunbaton
+      components:
+      - FlashOnTrigger
+      - Flash
+      - Handcuff
+      - Injector
+      - Pill
+      - BallisticAmmoProvider
+      - CartridgeAmmo
+  - type: ItemMapper
+    mapLayers:
+      wrench:
+        whitelist:
+          tags:
+          - Wrench
+      bottle:
+        whitelist:
+          tags:
+          - Bottle
+      hypo:
+        whitelist:
+          tags:
+          - Hypospray
+      pill:
+        whitelist:
+          components:
+          - Pill
+          tags:
+          - PillCanister
+      bottle_spray:
+        whitelist:
+          tags:
+          - Spray
+      flashbang:
+        whitelist:
+          components:
+          - FlashOnTrigger
+      stunbaton:
+        whitelist:
+          tags:
+          - Stunbaton
+    sprite: Clothing/Belt/belt_overlay.rsi
+  - type: Appearance

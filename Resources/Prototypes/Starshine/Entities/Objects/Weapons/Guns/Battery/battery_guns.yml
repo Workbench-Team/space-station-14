@@ -25,7 +25,7 @@
   - type: Gun
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/heavy_shot_suppressed.ogg
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletMic
     fireCost: 900
   - type: BatterySelfRecharger
@@ -57,12 +57,12 @@
       - 1,1,1,1
       - 2,0,2,2
     - type: MaterialStorage
-      storageLimit: 0
+      storageLimit: 7500
       materialWhiteList: [RawPlasma, Plasma]
       canEjectStoredMaterial: false
     - type: BatteryRecharge
       multiplier: 1.25
-    - type: ProjectileBatteryAmmoProvider
+    - type: BatteryAmmoProvider
       proto: BulletCutter
       fireCost: 100
     - type: Battery
@@ -75,8 +75,6 @@
   parent: WeaponCutter
   id: WeaponCutterEmpty
   components:
-    - type: MaterialStorage
-      storageLimit: 7500
     - type: Battery
       startingCharge: 0
 
@@ -94,7 +92,7 @@
       fireRate: 1
       soundGunshot:
         path: /Audio/Weapons/Guns/Gunshots/plasma_cutter.ogg
-    - type: ProjectileBatteryAmmoProvider
+    - type: BatteryAmmoProvider
       proto: BulletCutterAdv
       fireCost: 75
     - type: Appearance
@@ -104,8 +102,6 @@
   parent: WeaponCutterAdv
   id: WeaponCutterAdvEmpty
   components:
-    - type: MaterialStorage
-      storageLimit: 7500
     - type: Battery
       startingCharge: 0
 
@@ -126,7 +122,7 @@
     fireRate: 0.5
     soundGunshot:
       path: /Audio/Weapons/emitter.ogg
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: EmitterCannonBolt
     fireCost: 200
   - type: MagazineVisuals
@@ -159,7 +155,7 @@
     projectileSpeed: 75
   - type: Item
     size: Normal
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: X01Attack
     fireCost: 100
   - type: BatteryWeaponFireModes
@@ -181,7 +177,8 @@
     - HighRiskItem
     - Sidearm
   - type: StealTarget
-    stealGroup: WeaponLaserHos
+    stealGroup:
+    - WeaponLaserHos
   - type: StaticPrice
     price: 750
   - type: BatterySelfRecharger

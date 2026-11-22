@@ -4,13 +4,11 @@
   name: timefall porter can
   description: A true taste of natural gardens, with the addition of timefall precipitation and the blood of MULEs.
   components:
-  - type: SolutionContainerManager
-    solutions:
-      drink:
-        maxVol: 30
-        reagents:
-        - ReagentId: TimefallBeer
-          Quantity: 30
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TimefallBeer
+        Quantity: 40
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Drinks/timefallporter_can.rsi
   - type: Item

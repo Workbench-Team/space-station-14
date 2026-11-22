@@ -20,7 +20,7 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
-  - type: HitscanBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: Pulse
     fireCost: 100
   - type: Battery
@@ -51,7 +51,7 @@
       - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rpgfire.ogg
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletWeakRocket
     fireCost: 100
   - type: BatterySelfRecharger
@@ -76,7 +76,7 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/rpgfire.ogg
     capacity: 100
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletWeakRocket
     fireCost: 100
     soundInsert:
@@ -104,7 +104,7 @@
       selectedMode: FullAuto
       availableModes:
       - FullAuto
-    - type: ProjectileBatteryAmmoProvider
+    - type: BatteryAmmoProvider
       proto: BulletDisabler
       fireCost: 100
     - type: Battery
@@ -131,7 +131,7 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
     fireRate: 2
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletAntiMateriel
     fireCost: 200
   - type: BatterySelfRecharger
@@ -184,7 +184,7 @@
     selectedMode: SemiAuto
     availableModes:
       - SemiAuto
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BFGBullet
     fireCost: 200
   - type: BatterySelfRecharger
@@ -218,7 +218,7 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
   - type: AmmoCounter
-  - type: HitscanBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: XrayLaser
     fireCost: 10
   - type: MechEquipment
@@ -246,7 +246,7 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser.ogg
-  - type: HitscanBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: RedLaser
     fireCost: 1000
 
@@ -267,7 +267,7 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
     capacity: 20
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletGrenadeFlash
     fireCost: 200
 
@@ -283,13 +283,13 @@
     state: mecha_exting
   - type: Item
     size: Ginormous
-  - type: SolutionContainerManager
-    solutions:
-      spray:
-        maxVol: 10000
-        reagents:
-        - ReagentId: Water
-          Quantity: 10000
+  - type: Solution
+    id: spray
+    solution:
+      maxVol: 10000
+      reagents:
+      - ReagentId: Water
+        Quantity: 10000
   - type: RefillableSolution
     solution: spray
   - type: DrainableSolution
@@ -340,7 +340,7 @@
       - SemiAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletGrenadeFrag
     fireCost: 500
   - type: BatterySelfRecharger
@@ -372,7 +372,7 @@
       path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
     soundEmpty:
       path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     proto: BulletRifle
     fireCost: 10
   - type: BatterySelfRecharger
@@ -462,7 +462,7 @@
 
 - type: entity
   name: Industrial Hypo-Spray
-  parent: BaseItem
+  parent: BaseHypospray
   description: Industrial sterile injector for rapid administration of medications to patients.
   id: HyposprayPromisliniy9000
   components:
@@ -470,61 +470,18 @@
     netsync: false
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_taser
-  - type: SolutionContainerManager
-    solutions:
-      hypospray:
-        maxVol: 20
-  - type: RefillableSolution
-    solution: hypospray
-  - type: ExaminableSolution
-    solution: hypospray
-  - type: Hypospray
-    onlyAffectsMobs: false
-  - type: UseDelay
-    delay: 1.0
 
 - type: entity
   name: Hydraulic Claw
   description: Provides the mech with the ability to open doors or hatches.
-  parent: BaseItem
+  parent: JawsOfLife
   id: JawsOfLife9000
   components:
-  - type: Tag
-    tags:
-    - JawsOfLife
   - type: Sprite
     sprite: Objects/Specific/Mech/mecha_equipment.rsi
     state: mecha_clamp
   - type: Item
     size: Ginormous
-  - type: ToolTileCompatible
-  - type: Tool
-    qualities:
-      - Prying
-    useSound: /Audio/Items/jaws_pry.ogg
-  - type: Prying
-    pryPowered: true
-    speedModifier: 1.5
-    useSound: /Audio/Items/jaws_pry.ogg
-  - type: MultipleTool
-    statusShowBehavior: true
-    entries:
-      - behavior: Prying
-        sprite:
-          sprite: Objects/Tools/jaws_of_life.rsi
-          state: jaws_pry
-        useSound: /Audio/Items/jaws_pry.ogg
-        changeSound: /Audio/Items/change_jaws.ogg
-      - behavior: Cutting
-        sprite:
-          sprite: Objects/Tools/jaws_of_life.rsi
-          state: jaws_cutter
-        useSound: /Audio/Items/jaws_cut.ogg
-        changeSound: /Audio/Items/change_jaws.ogg
-  - type: MeleeWeapon
-    damage:
-      types:
-        Blunt: 10
 
 - type: entity
   parent: JawsOfLife9000
@@ -636,7 +593,7 @@
   components:
   - type: Item
     size: Ginormous
-  - type: ProjectileBatteryAmmoProvider
+  - type: BatteryAmmoProvider
     fireCost: 600
   - type: BatterySelfRecharger
     autoRecharge: true

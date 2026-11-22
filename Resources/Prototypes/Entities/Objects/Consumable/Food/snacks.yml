@@ -183,15 +183,13 @@
     heldPrefix: energybar-open
     storedOffset: 0,-2
 # Starshine-start
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Sugar
-          Quantity: 5
-        - ReagentId: Nutriment
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 5
+      - ReagentId: Nutriment
+        Quantity: 10
   - type: Extractable
     grindableSolutionName: food
 # Starshine-end
@@ -316,18 +314,15 @@
     trash:
     - FoodPacketSyndiTrash
 # Starshine-start
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 30
-        reagents:
-        - ReagentId: Sugar
-          Quantity: 5
-        - ReagentId: Nutriment
-          Quantity: 10
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 5
+      - ReagentId: Nutriment
+        Quantity: 10
   - type: Extractable
     grindableSolutionName: food
-    trash: FoodPacketSyndiTrash
 # Starshine-end
 
 - type: entity

@@ -163,28 +163,8 @@
   components:
   - type: Sprite
     sprite: Clothing/Head/Hardsuits/brigmedic.rsi
-## Starshine-Changes-Start
-    layers:
-    - state: icon
-    - state: icon-flash
-      shader: unshaded
-      map: [ "light" ]
-  - type: HandheldLight
-    addPrefix: false
-  - type: ToggleableVisuals
-    spriteLayer: light
-    clothingVisuals:
-      head:
-      - state: equipped-head
-      - state: equipped-head-light
-        shader: unshaded
-  - type: Clothing
-    clothingVisuals:
-      head:
-      - state: equipped-head
-## Starshine-Changes-End
   - type: PointLight
-    color: "#82feef"
+    color: "#82feef" # Starshine-Changes: Replaced "#00FFFF"
   - type: Armor
     modifiers:
       coefficients:

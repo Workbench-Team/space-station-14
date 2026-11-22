@@ -4,7 +4,6 @@
   id: FoodMothroachRoast
   description: A mothroach roast. You're proud of yourself now, aren't you?
   components:
-  - type: Food
   - type: FlavorProfile
     flavors:
       - meaty
@@ -12,12 +11,10 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/mothroachroast.rsi
     state: mothroachroast
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 12
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nutriment
+        Quantity: 10
+      - ReagentId: Protein
+        Quantity: 30

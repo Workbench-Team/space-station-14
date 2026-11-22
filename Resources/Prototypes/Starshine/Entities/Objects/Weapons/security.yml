@@ -1,17 +1,17 @@
 - type: entity
   name: telescopic baton
-  parent: BaseItem
+  parent: [BaseItem, BaseCommandContraband]
   id: TelescopicBaton
   description: A telescopic baton for incapacitating people with.
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/telescopic.rsi
-    netsync: false
     layers:
     - state: telescopic_off
       map: [ "enum.ToggleableVisuals.Layer" ]
-  - type: Policebaton
-    telescopic: true
+  - type: ItemToggleExaminableStatus
+    onText: telescopic-examined-on
+    offText: telescopic-examined-off
   - type: ItemToggle
     predictable: false
     soundActivate:
@@ -32,6 +32,8 @@
         Blunt: 7
   - type: ItemToggleSize
     activatedSize: Normal
+    activatedShape:
+    - 0,0,0,2
   - type: MeleeWeapon
     wideAnimationRotation: -135
     damage:
@@ -40,18 +42,19 @@
     bluntStaminaDamageFactor: 2.0
     angle: 60
     animation: WeaponArcSlash
+  - type: StaminaDamageOnHitRequiresToggle
   - type: StaminaDamageOnHit
-    damage: 35
+    damage: 30
     sound: /Audio/Weapons/egloves.ogg
   - type: StaminaDamageOnCollide
-    damage: 35
+    damage: 30
     sound: /Audio/Weapons/egloves.ogg
+  - type: LandAtCursor # it deals stamina damage when thrown
   - type: UseDelay
     delay: 0.75
   - type: Item
     heldPrefix: off
     size: Small
-    sprite: Objects/Weapons/Melee/telescopic.rsi
     storedRotation: -45
   - type: Clothing
     sprite: Objects/Weapons/Melee/telescopic.rsi
@@ -69,3 +72,10 @@
           False: {state: telescopic_off}
   - type: StaticPrice
     price: 100
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 100
+      Plastic: 100
+  - type: Tag
+    tags:
+    - Telebaton

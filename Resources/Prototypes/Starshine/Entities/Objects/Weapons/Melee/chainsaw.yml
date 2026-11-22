@@ -85,13 +85,13 @@
     node: chainsaw
   - type: RefillableSolution
     solution: Welder
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 2
-        maxVol: 150
+  - type: Solution
+    id: Welder
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 2
+      maxVol: 150
   - type: Welder
     fuelConsumption: 3
     fuelLitCost: 2
@@ -104,12 +104,11 @@
   id: ChainsawFilled
   suffix: Filled
   components:
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: WeldingFuel
-          Quantity: 150
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 150
 
 - type: entity
   name: chainsword
@@ -171,10 +170,10 @@
     solution: Welder
   - type: DrawableSolution
     solution: Welder
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        maxVol: 50
+  - type: Solution
+    id: Welder
+    solution:
+      maxVol: 50
   - type: Welder
     fuelReagent: Plasma
     fuelConsumption: 1
@@ -194,9 +193,8 @@
   id: ChainSwordFilled
   suffix: Filled
   components:
-  - type: SolutionContainerManager
-    solutions:
-      Welder:
-        reagents:
-        - ReagentId: Plasma
-          Quantity: 50
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Plasma
+        Quantity: 50

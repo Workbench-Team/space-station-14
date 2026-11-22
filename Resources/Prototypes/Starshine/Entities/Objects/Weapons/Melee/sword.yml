@@ -4,11 +4,12 @@
   id: Katanacursed
   description: Ancient craftwork made with not so ancient plasteel.
   components:
-  - type: Sharp
+  - type: Tool
+    qualities:
+    - Slicing
+    useSound:
+      path: /Audio/Items/Culinary/chop.ogg
   - type: Unremoveable
-  - type: Tag
-    tags:
-    - Katana
   - type: Sprite
     sprite: Objects/Weapons/Melee/katana_cursed.rsi
     state: icon

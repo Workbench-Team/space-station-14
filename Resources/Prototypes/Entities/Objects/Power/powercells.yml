@@ -26,6 +26,10 @@
       reagents:
       - ReagentId: Zinc
         Quantity: 5
+# Starshine-Changes-Start
+      - ReagentId: Lithium
+        Quantity: 10
+# Starshine-Changes-End
   - type: Tag
     tags:
       - PowerCell

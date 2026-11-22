@@ -8,7 +8,6 @@
     flavors:
       - butter
       - bread
-  - type: Food
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/Baked/bread.rsi
     layers:

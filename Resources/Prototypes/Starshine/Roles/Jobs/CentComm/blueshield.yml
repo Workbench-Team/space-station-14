@@ -18,7 +18,7 @@
   icon: "JobIconBlueShield"
   requireAdminNotify: true
   joinNotifyCrew: true
-  supervisors: job-supervisors-centcom-consultant
+  supervisors: job-supervisors-consultant
   canBeAntag: false
   access:
   - Captain

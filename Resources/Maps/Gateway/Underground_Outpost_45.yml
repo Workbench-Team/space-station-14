@@ -14,7 +14,7 @@ orphans: []
 nullspace: []
 tilemap:
   0: Space
-  7: FloorAsteroidSandSpace
+  7: FloorAsteroidSandBorderless
   10: FloorAsteroidSandUnvariantized
   12: FloorAstroGrass
   1: FloorBar
@@ -230197,8 +230197,8 @@ entities:
     - type: Transform
       pos: -42.5,-27.5
       parent: 2
-    - type: Gateway
-      enabled: True
+    #- type: Gateway
+    #  enabled: True
 - proto: GeneratorBasic
   entities:
   - uid: 4301

@@ -12,17 +12,6 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/sandwich.rsi
     state: sandwich
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 6
-        - ReagentId: Vitamin
-          Quantity: 6
 
 - type: entity
   name: cheese sandwich
@@ -37,14 +26,3 @@
   - type: Sprite
     sprite: Starshine/Objects/Consumable/Food/sandwich.rsi
     state: cheesesandwich
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 20
-        reagents:
-        - ReagentId: Nutriment
-          Quantity: 2
-        - ReagentId: Protein
-          Quantity: 3
-        - ReagentId: Vitamin
-          Quantity: 6

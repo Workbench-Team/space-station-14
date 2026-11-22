@@ -149,9 +149,6 @@
     #chargeUse: 120 # Starshine-Changes-Start
     maxSigns: 6
     drawRatePerHolo: 2 # Starshine-Changes-End
-  - type: HolosignProjector
-    signProto: HolosignForcefield
-    chargeUse: 120
   - type: Sprite
     sprite: Objects/Devices/Holoprojectors/field.rsi
     state: icon

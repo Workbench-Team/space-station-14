@@ -61,8 +61,8 @@
     ignoreResistances: true
     damage:
       types:
-        Brute: 20
-        Burn: 20
+        Piercing: 20
+        Heat: 20
         Structural: 100
   - type: PointLight
     enabled: true

@@ -4,7 +4,7 @@
   id: StrawberrySeeds
   components:
     - type: Seed
-      seedId: strawberry
+      plantId: StrawberryPlants
     - type: Sprite
       sprite: Starshine/Objects/Specific/Hydroponics/strawberry.rsi
 
@@ -14,7 +14,7 @@
   id: PlasmerrySeeds
   components:
     - type: Seed
-      seedId: plasmerry
+      plantId: PlasmerryPlants
     - type: Sprite
       sprite: Starshine/Objects/Specific/Hydroponics/plasmerry.rsi
 

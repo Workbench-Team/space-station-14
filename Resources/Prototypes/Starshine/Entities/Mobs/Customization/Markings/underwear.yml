@@ -2,7 +2,7 @@
 - type: marking
   id: UnderNekoWhite
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -17,7 +17,7 @@
 - type: marking
   id: UnderFemaleBralette
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -30,7 +30,7 @@
 - type: marking
   id: UnderFemaleSport
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -43,7 +43,7 @@
 - type: marking
   id: UnderFemaleStrapless
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -56,7 +56,7 @@
 - type: marking
   id: UnderFemaleThong
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -69,7 +69,7 @@
 - type: marking
   id: UnderFemaleSwimHalter
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -82,7 +82,7 @@
 - type: marking
   id: UnderFemaleSwimOnepiece
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -95,7 +95,7 @@
 - type: marking
   id: UnderFemaleSwimStralpessTwopiece
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -108,7 +108,7 @@
 - type: marking
   id: UnderFemaleSwimTwopiece
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -121,7 +121,7 @@
 - type: marking
   id: UnderFemaleTankMidriff
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -134,7 +134,7 @@
 - type: marking
   id: UnderFemaleWhitetop
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -147,7 +147,7 @@
 - type: marking
   id: UnderFemaleBikiniPatriot
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -160,7 +160,7 @@
 - type: marking
   id: UnderFemaleBikini
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -173,7 +173,7 @@
 - type: marking
   id: UnderFemaleBikiniBra
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -186,7 +186,7 @@
 - type: marking
   id: UnderFemaleBikiniPanty
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -199,7 +199,7 @@
 - type: marking
   id: UnderFemaleThongBra
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -212,7 +212,7 @@
 - type: marking
   id: UnderFemaleThongPanty
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -225,7 +225,7 @@
 - type: marking
   id: UnderFemaleBikiniStripe
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -240,7 +240,7 @@
 - type: marking
   id: UnderFemaleSwimStripe
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -256,7 +256,7 @@
 - type: marking
   id: UnderMaleBoxers
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -269,7 +269,7 @@
 - type: marking
   id: UnderMaleBriefs
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -282,7 +282,7 @@
 - type: marking
   id: UnderMaleKinky
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -295,7 +295,7 @@
 - type: marking
   id: UnderMaleLongjohns
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -308,7 +308,7 @@
 - type: marking
   id: UnderMaleMankini
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -321,7 +321,7 @@
 - type: marking
   id: UnderMaleMidway
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -334,7 +334,7 @@
 - type: marking
   id: UnderMaleHearts
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -349,7 +349,7 @@
 - type: marking
   id: UnderMaleStripe
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -365,7 +365,7 @@
 - type: marking
   id: UnderShirtWhite
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -378,7 +378,7 @@
 - type: marking
   id: UnderShirtBand
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -391,7 +391,7 @@
 - type: marking
   id: UnderShirtIan
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -404,7 +404,7 @@
 - type: marking
   id: UnderShirtILoveNT
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -417,7 +417,7 @@
 - type: marking
   id: UnderShirtPogoman
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -430,7 +430,7 @@
 - type: marking
   id: UnderShirtPatriot
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -443,7 +443,7 @@
 - type: marking
   id: UnderShirtClown
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -456,7 +456,7 @@
 - type: marking
   id: UnderShirtCommie
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -469,7 +469,7 @@
 - type: marking
   id: UnderShirtSkull
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -482,7 +482,7 @@
 - type: marking
   id: UnderShirtTiedye
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -495,7 +495,7 @@
 - type: marking
   id: UnderShirtUK
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -508,7 +508,7 @@
 - type: marking
   id: UnderShirtLover
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -523,7 +523,7 @@
 - type: marking
   id: UnderShirtPeace
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -538,7 +538,7 @@
 - type: marking
   id: UnderShirtNT
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -551,7 +551,7 @@
 - type: marking
   id: UnderShirtPatern
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -566,7 +566,7 @@
 - type: marking
   id: UnderShirtQuestion
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -581,7 +581,7 @@
 - type: marking
   id: UnderShirtStriped
   bodyPart: Chest, LHand, RHand
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -598,7 +598,7 @@
 - type: marking
   id: UnderTankWhite
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:
@@ -611,7 +611,7 @@
 - type: marking
   id: UnderTankStripes
   bodyPart: Chest
-  groupWhitelist: [Human, Dwarf, Felinid, Arachnid, Reptilian, SlimePerson]
+  groupWhitelist: [Human, Felinid, Arachnid, Reptilian]
   coloring:
     default:
       type:

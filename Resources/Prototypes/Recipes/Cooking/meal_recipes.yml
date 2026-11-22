@@ -1628,27 +1628,6 @@
     FoodMeatMeatball: 1
 
 - type: microwaveMealRecipe
-  id: RecipeDonkpocketHonk
-  name: donk pocket recipe
-  result: FoodDonkpocketHonk
-  time: 5
-  reagents:
-    Sugar: 5
-  solids:
-    FoodDoughPastryBaseRaw: 1
-    FoodMeatMeatball: 1
-    FoodBanana: 1
-
-- type: microwaveMealRecipe
-  id: RecipeDonkpocketBerry
-  name: berry-pocket recipe
-  result: FoodDonkpocketBerry
-  time: 5
-  solids:
-    FoodDoughPastryBaseRaw: 1
-    FoodBerries: 1
-
-- type: microwaveMealRecipe
   id: RecipeDankpocket
   name: dank pocket recipe
   result: FoodDonkpocketDank

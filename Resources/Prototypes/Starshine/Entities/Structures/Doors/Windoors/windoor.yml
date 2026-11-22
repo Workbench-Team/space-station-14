@@ -1,0 +1,8 @@
+- type: entity
+  parent: WindoorCommandLocked
+  id: WindoorCaptainLocked
+  suffix: Captain, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsCaptain ]

@@ -42,11 +42,13 @@
         - !type:DoActsBehavior
           acts: [ "Destruction" ]
     - type: Temperature
+      heatCapacity: 21000
+    - type: TemperatureDamage
       heatDamage:
         types:
           Heat: 5
       coldDamage: {}
-      ColdDamageThreshold: 0
+      coldDamageThreshold: 0
     - type: Flammable
       fireSpread: true #If you walk into incredibly dense, flaming vines, you can expect to burn.
       cold:
@@ -81,12 +83,12 @@
     - type: ActiveEdgeSpreader
     - type: EdgeSpreader
       id: Kudzu
-    - type: SolutionContainerManager
-      solutions:
-        food:
-          reagents:
-          - ReagentId: Nutriment
-            Quantity: 2
+    - type: Solution
+      id: food
+      solution:
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
     - type: DamageContacts
       damage:
         types:

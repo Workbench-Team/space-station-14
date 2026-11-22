@@ -236,8 +236,12 @@
 
 - type: Tag
   id: SyndieMinerArmor
+
 - type: Tag
   id: TelecomServerCircuitboard
+
+- type: Tag
+  id: Telebaton
 
 - type: Tag
   id: ThrusterLargeElectronics

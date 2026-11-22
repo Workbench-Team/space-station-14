@@ -1,5 +1,28 @@
 - type: entity
+  abstract: true
   parent: BasePDA
+  id: BasePDAStarshine
+  components:
+  - type: Sprite
+    sprite: Starshine/Objects/Devices/pda.rsi
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: "pda-mining"
+    - state: "light_overlay"
+      sprite: Objects/Devices/pda.rsi
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: "unshaded"
+      visible: false
+    - state: "id_overlay"
+      sprite: Objects/Devices/pda.rsi
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: "unshaded"
+      visible: false
+  - type: Icon
+    sprite: Starshine/Objects/Devices/pda.rsi
+
+- type: entity
+  parent: BasePDAStarshine
   id: MinerPDA
   name: salvage PDA
   description: Smells like ash.
@@ -18,7 +41,7 @@
     state: pda-mining
 
 - type: entity
-  parent: BasePDA
+  parent: BasePDAStarshine
   id: BlueShieldPDA
   name: captain PDA
   description: Surprisingly no different from your PDA.

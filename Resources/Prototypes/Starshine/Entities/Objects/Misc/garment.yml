@@ -8,7 +8,7 @@
     size: Ginormous
   - type: Storage
     grid:
-    - 0,0,9,6
+    - 0,0,9,7
     whitelist:
       tags:
         - Clothing

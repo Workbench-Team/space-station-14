@@ -6,7 +6,7 @@
   - type: Sprite
     layers:
       - state: green
-      - sprite: Mobs/Animals/mothroach/mothroach.rsi
+      - sprite: Mobs/Animals/Insects/mothroach/mothroach.rsi
         state: icon
       - state: ai
   - type: ConditionalSpawner

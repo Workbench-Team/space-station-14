@@ -16,23 +16,23 @@
   - ModsuitPlateMining
   - ModsuitAssembly
 
-- type: latheRecipePack
-  id: MechPartsAdvanced
-  recipes:
-  - ClarkHarness
-  - ClarkLArm
-  - ClarkLLeg
-  - ClarkRLeg
-  - ClarkRArm
-  - DurandHarness
-  - DurandLArm
-  - DurandLLeg
-  - DurandRLeg
-  - DurandRArm
-  - DurandArmor
-  - GygaxHarness
-  - GygaxLArm
-  - GygaxLLeg
-  - GygaxRLeg
-  - GygaxRArm
-  - GygaxArmor
+# - type: latheRecipePack
+  # id: MechPartsAdvanced
+  # recipes:
+  # - ClarkHarness
+  # - ClarkLArm
+  # - ClarkLLeg
+  # - ClarkRLeg
+  # - ClarkRArm
+  # - DurandHarness
+  # - DurandLArm
+  # - DurandLLeg
+  # - DurandRLeg
+  # - DurandRArm
+  # - DurandArmor
+  # - GygaxHarness
+  # - GygaxLArm
+  # - GygaxLLeg
+  # - GygaxRLeg
+  # - GygaxRArm
+  # - GygaxArmor

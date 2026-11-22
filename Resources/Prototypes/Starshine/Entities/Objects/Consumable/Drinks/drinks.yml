@@ -3,13 +3,11 @@
   id: DrinkKvassGlass
   suffix: kvass
   components:
-    - type: SolutionContainerManager
-      solutions:
-        drink:
-          maxVol: 30
-          reagents:
-            - ReagentId: Kvass
-              Quantity: 30
-    - type: Icon
-      sprite: Objects/Consumable/Drinks/kvass.rsi
-      state: icon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Kvass
+        Quantity: 30
+  - type: Icon
+    sprite: Starshine/Objects/Consumable/Drinks/kvass.rsi
+    state: icon

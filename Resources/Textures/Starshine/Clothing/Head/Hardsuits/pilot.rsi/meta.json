@@ -11,14 +11,21 @@
       "name": "icon"
     },
     {
-      "name": "icon-flash"
+      "name": "icon-unshaded"
     },
     {
-      "name": "off-equipped-HELMET",
+      "name": "light-overlay"
+    },
+    {
+      "name": "equipped-head",
       "directions": 4
     },
     {
-      "name": "on-equipped-HELMET",
+      "name": "equipped-head-light",
+      "directions": 4
+    },
+    {
+      "name": "equipped-head-unshaded",
       "directions": 4
     }
   ]

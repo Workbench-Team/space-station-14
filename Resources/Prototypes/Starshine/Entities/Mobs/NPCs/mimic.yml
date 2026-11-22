@@ -1,6 +1,6 @@
 - type: entity
   id: MobMimicBase
-  parent: [SimpleMobBase, BaseSlicingRefinableButchering]
+  parent: [SimpleMobBase, BaseSlicingRefinableButchering, SolutionWeapon, SolutionNormal]
   abstract: true
   components:
   - type: Insulated
@@ -79,12 +79,11 @@
     useSound:
       path: /Audio/Items/crowbar.ogg
   - type: Hands
-  - type: SolutionContainerManager
-    solutions:
-      melee:
-        reagents:
-        - ReagentId: MuteToxin
-          Quantity: 100
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 100
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 3

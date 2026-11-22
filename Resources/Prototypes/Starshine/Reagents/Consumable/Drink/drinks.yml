@@ -7,5 +7,5 @@
   flavor: bread
   color: "#381600"
   metamorphicSprite:
-    sprite: Objects/Consumable/Drinks/kvass.rsi
+    sprite: Starshine/Objects/Consumable/Drinks/kvass.rsi
     state: icon

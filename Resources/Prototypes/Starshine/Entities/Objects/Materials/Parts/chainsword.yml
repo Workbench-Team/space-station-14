@@ -10,8 +10,9 @@
     sprite: Starshine/Objects/Materials/Parts/chainsword.rsi
     size: Small
   - type: Damageable
-    damageContainer: Inorganic
     damageModifierSet: StrongMetallic
+  - type: Injurable
+    damageContainer: Inorganic
   - type: Destructible
     thresholds:
     - trigger:

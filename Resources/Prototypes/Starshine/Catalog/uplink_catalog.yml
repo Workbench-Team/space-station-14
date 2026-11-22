@@ -21,16 +21,16 @@
   categories:
   - UplinkWeaponry
 
-- type: listing
-  id: UplinkM90GLBundle
-  name: uplink-m90gl-bundle-name
-  description: uplink-m90gl-bundle-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Rifles/carbine.rsi, state: icon }
-  productEntity: ClothingBackpackDuffelSyndicateFilledCarbine
-  cost:
-    Telecrystal: 17
-  categories:
-  - UplinkWeaponry
+# - type: listing
+  # id: UplinkM90GLBundle
+  # name: uplink-m90gl-bundle-name
+  # description: uplink-m90gl-bundle-desc
+  # icon: { sprite: /Textures/Objects/Weapons/Guns/Rifles/carbine.rsi, state: icon }
+  # productEntity: ClothingBackpackDuffelSyndicateFilledCarbine
+  # cost:
+    # Telecrystal: 17
+  # categories:
+  # - UplinkWeaponry
 
 - type: listing
   id: UplinkEswordDouble

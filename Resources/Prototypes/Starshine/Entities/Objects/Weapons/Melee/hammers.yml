@@ -11,6 +11,7 @@
     sprite: Objects/Weapons/Melee/metalpipe.rsi
     state: icon
   - type: Damageable
+  - type: Injurable
     damageContainer: Inorganic
   - type: Destructible
     thresholds:

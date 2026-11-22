@@ -1,0 +1,63 @@
+- type: entity
+  parent: BasePlant
+  id: StrawberryPlants
+  categories: [HideSpawnMenu]
+  name: strawberry
+  components:
+  - type: Sprite
+    sprite: Starshine/Objects/Specific/Hydroponics/strawberry.rsi
+  - type: PlantData
+    name: seeds-strawberry-name
+    packetPrototype: StrawberrySeeds
+    productPrototypes: [ FoodStrawberry ]
+    mutationPrototypes: [ PlasmerryPlants ]
+  - type: Plant
+    lifespan: 50
+    maturation: 5
+    production: 5
+    yield: 3
+    potency: 2
+  - type: PlantGrowth
+    nutrientConsumption: 0.6
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        min: 2
+        max: 5
+        potencyDivisor: 30
+      Vitamin:
+        min: 1
+        max: 4
+        potencyDivisor: 40
+
+- type: entity
+  parent: BasePlant
+  id: PlasmerryPlants
+  categories: [HideSpawnMenu]
+  name: plasmerry
+  components:
+  - type: Sprite
+    sprite: Starshine/Objects/Specific/Hydroponics/plasmerry.rsi
+  - type: PlantData
+    name: seeds-plasmerry-name
+    packetPrototype: PlasmerrySeeds
+    productPrototypes: [ FoodPlasmerry ]
+  - type: Plant
+    lifespan: 60
+    maturation: 5
+    production: 5
+    yield: 3
+    potency: 2
+    growthStages: 5
+  - type: PlantGrowth
+    nutrientConsumption: 0.9
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        min: 2
+        max: 5
+        potencyDivisor: 30
+      Vitamin:
+        min: 1
+        max: 4
+        potencyDivisor: 40
