@@ -7,6 +7,7 @@ using System.Linq;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Station;
+using Content.Shared.Station.Systems;
 
 namespace Content.Server.Starshine.Access.Systems;
 
@@ -14,7 +15,7 @@ public sealed class AccessOnAlertSystem : EntitySystem
 {
     [Dependency] private readonly AccessReaderSystem _accessReader = default!;
     [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly SharedStationSystem _station = default!;
+    [Dependency] private readonly StationSystem _station = default!;
 
     public override void Initialize()
     {
@@ -32,7 +33,7 @@ public sealed class AccessOnAlertSystem : EntitySystem
         if (!TryComp<AlertLevelComponent>(stationUid, out var alertLevel))
             return;
 
-        UpdateAccessForAlertLevel(uid, component, alertLevel.CurrentLevel);
+        UpdateAccessForAlertLevel(uid, component, alertLevel.CurrentAlertLevel);
     }
 
     private void OnComponentShutdown(EntityUid uid, AccessOnAlertComponent component, ComponentShutdown args)
@@ -56,7 +57,7 @@ public sealed class AccessOnAlertSystem : EntitySystem
         }
     }
 
-    private void OnAlertLevelChanged(AlertLevelChangedEvent args)
+    private void OnAlertLevelChanged(ref AlertLevelChangedEvent args)
     {
         var query = EntityQueryEnumerator<AccessOnAlertComponent>();
 

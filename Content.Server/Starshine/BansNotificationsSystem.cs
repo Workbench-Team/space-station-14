@@ -1,9 +1,11 @@
+using System.Linq;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
 using Content.Shared.Roles;
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.Prototypes;
 using System.Net.Http;
 using System.Net;
 using System.Text.Json;
@@ -12,20 +14,24 @@ using System.Text;
 
 namespace Content.Server.Arumoon.BansNotifications
 {
-
     /// <summary>
     /// Listen game events and send notifications to Discord
     /// </summary>
     public interface IBansNotificationsSystem
     {
         void RaiseLocalBanEvent(string username, DateTimeOffset? expires, string reason, NoteSeverity severity, string adminusername);
-        void RaiseLocalJobBanEvent(string username, DateTimeOffset? expires, JobPrototype job, string reason, NoteSeverity severity, string adminusername);
-        void RaiseLocalDepartmentBanEvent(string username, DateTimeOffset? expires, DepartmentPrototype department, string reason, NoteSeverity severity, string adminusername);
+
+        void RaiseLocalJobBanEvent(string username, DateTimeOffset? expires, IReadOnlyList<BanRoleDef> roles,
+            string reason, NoteSeverity severity, string adminusername);
+
+        void RaiseLocalDepartmentBanEvent(string username, DateTimeOffset? expires, DepartmentPrototype department,
+            string reason, NoteSeverity severity, string adminusername);
     }
 
     public sealed class BansNotificationsSystem : EntitySystem, IBansNotificationsSystem
     {
         [Dependency] private readonly IConfigurationManager _config = default!;
+        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
         private ISawmill _sawmill = default!;
         private readonly HttpClient _httpClient = new();
         private string _webhookUrl = String.Empty;
@@ -35,26 +41,23 @@ namespace Content.Server.Arumoon.BansNotifications
         {
             _sawmill = Logger.GetSawmill("bans_notifications");
             SubscribeLocalEvent<BanEvent>(OnBan);
-            SubscribeLocalEvent<JobBanEvent>(OnJobBan);
+            SubscribeLocalEvent<RoleBanEvent>(OnJobBan);
             SubscribeLocalEvent<DepartmentBanEvent>(OnDepartmentBan);
             _config.OnValueChanged(CCVars.DiscordBanWebhook, value => _webhookUrl = value, true);
             _config.OnValueChanged(CVars.GameHostName, value => _serverName = value, true);
         }
 
-        public void RaiseLocalBanEvent(string username, DateTimeOffset? expires, string reason, NoteSeverity severity, string adminusername)
-        {
-            RaiseLocalEvent(new BanEvent(username, expires, reason, severity, adminusername));
-        }
+        public void RaiseLocalBanEvent(string username, DateTimeOffset? expires, string reason,
+            NoteSeverity severity, string adminusername)
+            => RaiseLocalEvent(new BanEvent(username, expires, reason, severity, adminusername));
 
-        public void RaiseLocalJobBanEvent(string username, DateTimeOffset? expires, JobPrototype job, string reason, NoteSeverity severity, string adminusername)
-        {
-            RaiseLocalEvent(new JobBanEvent(username, expires, job, reason, severity, adminusername));
-        }
+        public void RaiseLocalJobBanEvent(string username, DateTimeOffset? expires, IReadOnlyList<BanRoleDef> roles,
+            string reason, NoteSeverity severity, string adminusername)
+            => RaiseLocalEvent(new RoleBanEvent(username, expires, roles, reason, severity, adminusername));
 
-        public void RaiseLocalDepartmentBanEvent(string username, DateTimeOffset? expires, DepartmentPrototype department, string reason, NoteSeverity severity, string adminusername)
-        {
-            RaiseLocalEvent(new DepartmentBanEvent(username, expires, department, reason, severity, adminusername));
-        }
+        public void RaiseLocalDepartmentBanEvent(string username, DateTimeOffset? expires, DepartmentPrototype department,
+            string reason, NoteSeverity severity, string adminusername)
+            => RaiseLocalEvent(new DepartmentBanEvent(username, expires, department, reason, severity, adminusername));
 
         private async void SendDiscordMessage(WebhookPayload payload)
         {
@@ -67,7 +70,6 @@ namespace Content.Server.Arumoon.BansNotifications
             if (!request.IsSuccessStatusCode)
             {
                 _sawmill.Error($"Discord returned bad status code when posting message: {request.StatusCode}\nResponse: {content}");
-                return;
             }
         }
 
@@ -76,34 +78,24 @@ namespace Content.Server.Arumoon.BansNotifications
             if (String.IsNullOrEmpty(_webhookUrl))
                 return;
 
-            var expires = e.Expires == null ? Loc.GetString("discord-permanent") : Loc.GetString("discord-expires-at", ("date", e.Expires));
+            var expires = e.Expires == null
+                ? Loc.GetString("discord-permanent")
+                : Loc.GetString("discord-expires-at", ("date", e.Expires));
+
             var message = Loc.GetString("discord-ban-msg",
                 ("username", e.Username),
                 ("expires", expires),
                 ("reason", e.Reason));
 
-            var color = e.Severity switch
-            {
-                NoteSeverity.None => 0x6aa84f,
-                NoteSeverity.Minor => 0x45818e,
-                NoteSeverity.Medium => 0xf1c232,
-                NoteSeverity.High => 0xff0000,
-                _ => 0xff0000,
-            };
-
             var payload = new WebhookPayload
             {
-
                 Username = _serverName,
-                /*
-                AvatarUrl = string.IsNullOrWhiteSpace(_avatarUrl) ? null : _avatarUrl,
-                */
                 Embeds = new List<Embed>
                 {
                     new()
                     {
                         Description = message,
-                        Color = color,
+                        Color = SeverityToColor(e.Severity),
                         Footer = new EmbedFooter
                         {
                             Text = $"{e.AdminUsername}",
@@ -118,27 +110,21 @@ namespace Content.Server.Arumoon.BansNotifications
             SendDiscordMessage(payload);
         }
 
-        public void OnJobBan(JobBanEvent e)
+        public void OnJobBan(RoleBanEvent e)
         {
             if (String.IsNullOrEmpty(_webhookUrl))
                 return;
 
-            var expires = e.Expires == null ? Loc.GetString("discord-permanent") : Loc.GetString("discord-expires-at", ("date", e.Expires));
+            var expires = e.Expires == null
+                ? Loc.GetString("discord-permanent")
+                : Loc.GetString("discord-expires-at", ("date", e.Expires));
+
+            var roleNames = string.Join(", ", e.Roles.Select(ResolveRoleName));
             var message = Loc.GetString("discord-jobban-msg",
                 ("username", e.Username),
-                ("role", e.Job.LocalizedName),
+                ("role", roleNames),
                 ("expires", expires),
                 ("reason", e.Reason));
-
-
-            var color = e.Severity switch
-            {
-                NoteSeverity.None => 0x6aa84f,
-                NoteSeverity.Minor => 0x45818e,
-                NoteSeverity.Medium => 0xf1c232,
-                NoteSeverity.High => 0xff0000,
-                _ => 0xff0000,
-            };
 
             var payload = new WebhookPayload
             {
@@ -151,7 +137,7 @@ namespace Content.Server.Arumoon.BansNotifications
                     new()
                     {
                         Description = message,
-                        Color = color,
+                        Color = SeverityToColor(e.Severity),
                         Footer = new EmbedFooter
                         {
                             Text = $"{e.AdminUsername}",
@@ -200,6 +186,26 @@ namespace Content.Server.Arumoon.BansNotifications
             public WebhookPayload() {}
         }
 */
+
+        private string ResolveRoleName(BanRoleDef role)
+        {
+            if (_prototypeManager.TryIndex<JobPrototype>(role.RoleId, out var job))
+                return job.LocalizedName;
+
+            if (_prototypeManager.TryIndex<AntagPrototype>(role.RoleId, out var antag))
+                return Loc.GetString(antag.Name);
+
+            return role.RoleId;
+        }
+
+        private static int SeverityToColor(NoteSeverity severity) => severity switch
+        {
+            NoteSeverity.None => 0x6aa84f,
+            NoteSeverity.Minor => 0x45818e,
+            NoteSeverity.Medium => 0xf1c232,
+            _ => 0xff0000,
+        };
+
         private struct WebhookPayload
         {
             [JsonPropertyName("username")]

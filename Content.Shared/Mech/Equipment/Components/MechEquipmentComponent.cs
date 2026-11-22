@@ -1,6 +1,5 @@
 using Content.Shared.DoAfter;
 using Content.Shared.Mech.Components;
-using Linguini.Syntax.Ast;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Mech.Equipment.Components;

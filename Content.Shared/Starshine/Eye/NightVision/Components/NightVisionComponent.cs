@@ -1,3 +1,4 @@
+/*
 using Content.Shared.Actions;
 using Content.Shared.Starshine.Eye.NightVision.Systems;
 using Robust.Shared.Audio;
@@ -37,3 +38,4 @@ public sealed partial class NightVisionComponent : Component
 public sealed partial class NvInstantActionEvent : InstantActionEvent
 {
 }
+*/

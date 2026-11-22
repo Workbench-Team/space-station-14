@@ -1,3 +1,4 @@
+/*
 using Content.Client.Overlays;
 using Content.Shared.Starshine.Eye.NightVision.Components;
 using Content.Shared.Inventory.Events;
@@ -42,3 +43,4 @@ public sealed class NightVisionSystem : EquipmentHudSystem<NightVisionComponent>
         _lightManager.DrawLighting = true;
     }
 }
+*/

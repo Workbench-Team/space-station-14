@@ -1,17 +1,18 @@
 using Content.Server.Materials;
-using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Materials;
+using Content.Shared.Power;
+using Content.Shared.Power.Components;
 
 namespace Content.Server.Starshine.PlasmaCutter
 {
     /// <summary>
     /// Manages battery recharging with material usage and adjusts storage capacity dynamically.
     /// </summary>
-    public sealed class BatteryRechargeSystem : EntitySystem
+    public sealed partial class BatteryRechargeSystem : EntitySystem
     {
-        [Dependency] private readonly MaterialStorageSystem _materialStorage = default!;
-        [Dependency] private readonly BatterySystem _batterySystem = default!;
+        [Dependency] private MaterialStorageSystem _materialStorage = default!;
+        [Dependency] private BatterySystem _batterySystem = default!;
 
         public override void Initialize()
         {
@@ -50,10 +51,12 @@ namespace Content.Server.Starshine.PlasmaCutter
             if (!Resolve(uid, ref battery))
                 return;
 
+            var batteryCharge = _batterySystem.GetCharge(uid);
+
             // Calculate new storage limit based on current charge
-            var newCapacity = battery.CurrentCharge >= battery.MaxCharge
+            var newCapacity = batteryCharge.Charge >= batteryCharge.MaxCharge
                 ? 0
-                : (int)(component.StorageMaxCapacity * (1 - battery.CurrentCharge / battery.MaxCharge));
+                : (int)(component.StorageMaxCapacity * (1 - batteryCharge.Charge / batteryCharge.MaxCharge));
 
             _materialStorage.TryChangeStorageLimit(uid, newCapacity);
         }

@@ -1,32 +1,33 @@
 //using Content.Server.Disease.Components;
 //using Content.Server.Disease;
-using Content.Server.Body.Systems;
+
+using System.Linq;
 using Content.Server.Popups;
+using Content.Shared.Actions;
+using Content.Shared.Body.Components;
+using Content.Shared.Body.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
-using Content.Shared.Actions;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
-using System.Linq;
-using Content.Shared.Body.Components;
 using WoundLickingActionEvent = Content.Shared.Starshine.WoundLicking.WoundLickingActionEvent;
 using WoundLickingDoAfterEvent = Content.Shared.Starshine.WoundLicking.WoundLickingDoAfterEvent;
 
-namespace Content.Server.Felinid
+namespace Content.Server.Starshine.WoundLicking
 {
     /// <summary>
     /// "Lick your or other felinid wounds. Reduce bleeding, but unsanitary and can cause diseases."
     /// </summary>
     public sealed partial class WoundLickingSystem : EntitySystem
     {
-        [Dependency] private readonly SharedDoAfterSystem _doAfterSystem = default!;
-        [Dependency] private readonly PopupSystem _popupSystem = default!;
-//        [Dependency] private readonly DiseaseSystem _disease = default!;
-        [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly BloodstreamSystem _bloodstreamSystem = default!;
+        [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
+        [Dependency] private PopupSystem _popupSystem = default!;
+//        [Dependency] private DiseaseSystem _disease = default!;
+        [Dependency] private SharedActionsSystem _actionsSystem = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
 
         public override void Initialize()
         {
@@ -85,7 +86,7 @@ namespace Content.Server.Felinid
             }
 
             if (woundLicking.ReagentWhitelist.Any() &&
-                !woundLicking.ReagentWhitelist.Contains(bloodstream.BloodReagent)
+                !woundLicking.ReagentWhitelist.Contains(bloodstream.BloodSolutionName)
             ) return;
 
             // Check bloodstream

@@ -1,9 +1,8 @@
 using Content.Shared.Database;
-using Content.Shared.Roles;
 
 namespace Content.Shared.GameTicking;
 
-public sealed class JobBanEvent : EntityEventArgs
+public sealed class RoleBanEvent : EntityEventArgs
 {
     public string Username { get; }
     public DateTimeOffset? Expires { get; }
@@ -12,7 +11,7 @@ public sealed class JobBanEvent : EntityEventArgs
     public NoteSeverity Severity { get; }
     public string AdminUsername { get; }
 
-    public JobBanEvent(string username, DateTimeOffset? expires, IReadOnlyList<BanRoleDef> roles,
+    public RoleBanEvent(string username, DateTimeOffset? expires, IReadOnlyList<BanRoleDef> roles,
         string reason, NoteSeverity severity, string adminUsername)
     {
         Username = username;

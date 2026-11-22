@@ -17,11 +17,19 @@ public sealed partial class CCVars
         CVarDef.Create("infolinks.forum", "", CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
+    ///     Link to GitHub page to show in the launcher.
+    /// </summary>
+    public static readonly CVarDef<string> InfoLinksGithub =
+        CVarDef.Create("infolinks.github", "", CVar.SERVER | CVar.REPLICATED);
+
+    #region Starshine-Infolinks
+    /// <summary>
     /// Link to GitLab page to show in the launcher.
     /// </summary>
     public static readonly CVarDef<string> InfoLinksGitLab =
         CVarDef.Create("infolinks.gitlab", "https://gitlab.workbench.network/Workbench-Team/space-station-14/-/tree/arumoon-server", CVar.SERVER | CVar.REPLICATED);
     // HARDCODE: Default value specified because DevInfoBanner window uses client side config instead of server's config
+    #endregion
 
     /// <summary>
     ///     Link to website to show in the launcher.

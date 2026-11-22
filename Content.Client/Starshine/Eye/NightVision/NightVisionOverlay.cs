@@ -1,3 +1,4 @@
+/*
 using Content.Shared.Starshine.Eye.NightVision.Components; //creater - vladospupuos
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -82,3 +83,4 @@ namespace Content.Client.Starshine.Eye.NightVision
         }
     }
 }
+*/

@@ -1,3 +1,4 @@
+/*
 using Content.Shared.Starshine.Eye.NightVision.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Actions;
@@ -65,3 +66,4 @@ public sealed class PNVSystem : EntitySystem
         RemCompDeferred<NightVisionComponent>(args.Equipee);
     }
 }
+*/

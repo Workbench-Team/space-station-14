@@ -447,6 +447,6 @@ namespace Content.Shared.Atmos
         Halon = 17,
         Helium = 18,
         AntiNoblium = 19
-        // Starshine-Gases-Start-End
+        // Starshine-Gases-End
     }
 }

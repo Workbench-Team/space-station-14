@@ -4,6 +4,9 @@ using Content.Server.Starshine.Shuttles.Components;
 using Content.Server.Station.Components;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Station.Components;
+using Content.Shared.Station.Systems;
 using Robust.Shared.EntitySerialization.Systems;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
 
@@ -12,12 +15,12 @@ namespace Content.Server.Starshine.Shuttles.Systems;
 /// <summary>
 /// If enabled spawns players on a separate arrivals station before they can transfer to the main station.
 /// </summary>
-public sealed class StationShuttleDock : EntitySystem
+public sealed partial class StationShuttleDock : EntitySystem
 {
-    [Dependency] private readonly SharedMapSystem _mapSystem = default!;
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly ShuttleSystem _shuttles = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private SharedMapSystem _mapSystem = default!;
+    [Dependency] private MapLoaderSystem _loader = default!;
+    [Dependency] private ShuttleSystem _shuttles = default!;
+    [Dependency] private ServerStationSystem _station = default!;
 
     /// <summary>
     ///     The first arrival is a little early, to save everyone 10s

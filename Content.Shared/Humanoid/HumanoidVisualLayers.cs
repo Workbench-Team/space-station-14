@@ -35,6 +35,7 @@ namespace Content.Shared.Humanoid
         StencilMask,
         Ensnare,
         Fire,
+        Underwear, // Starshine-Changes
 
     }
 }

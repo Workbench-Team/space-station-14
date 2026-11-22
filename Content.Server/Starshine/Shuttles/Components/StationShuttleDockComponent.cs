@@ -6,7 +6,7 @@ namespace Content.Server.Starshine.Shuttles.Components;
 [RegisterComponent, Access(typeof(StationShuttleDock))]
 public sealed partial class StationShuttleDockComponent : Component
 {
-    [DataField]
+    [ViewVariables]
     public EntityUid Shuttle;
 
     [DataField(required: true)]

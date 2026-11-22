@@ -1,4 +1,4 @@
-using Content.Shared.Starshine.Eye.NightVision.Components;
+/*using Content.Shared.Starshine.Eye.NightVision.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Actions;
 using JetBrains.Annotations;
@@ -76,3 +76,4 @@ public sealed class CanVisionAttemptEvent : CancellableEntityEventArgs, IInvento
     public bool NightVision => Cancelled;
     public SlotFlags TargetSlots => SlotFlags.EYES | SlotFlags.MASK | SlotFlags.HEAD;
 }
+*/

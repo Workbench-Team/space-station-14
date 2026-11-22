@@ -16,11 +16,33 @@ public sealed partial class HolosignProjectorComponent : Component
     [DataField, AutoNetworkedField]
     public EntProtoId SignProto = "HolosignWetFloor";
 
+    // Starshine-Changes-Start
+    /// <summary>
+    /// How much signs can be for one holoprojector.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public int MaxSigns = 12;
+
+    [DataField, AutoNetworkedField]
+    public float DrawRatePerHolo = 1f;
+
+    /// <summary>
+    /// Time in seconds need to set up holosign.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float DeployTime;
+
+    [ViewVariables, AutoNetworkedField]
+    public readonly List<EntityUid> Children = new();
+    // Starshine-Changes-End
+
+    // Commented-Upstream-Start
     /// <summary>
     /// How much charge a single use expends, in watts.
     /// </summary>
-    [DataField, AutoNetworkedField]
-    public float ChargeUse = 50f;
+    //[DataField, AutoNetworkedField]
+    //public float ChargeUse = 50f;
+    // Commented-Upstream-End
 
     /// <summary>
     /// Whether or not to use predictive spawning.

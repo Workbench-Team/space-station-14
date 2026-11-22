@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared.Starshine.Access
 {
     [Prototype]
-    public sealed class AccessOnAlertSettingsPrototype : IPrototype
+    public sealed partial class AccessOnAlertSettingsPrototype : IPrototype
     {
         [IdDataField]
         public string ID { get; private set; } = default!;

@@ -3,6 +3,7 @@ using Content.Server.Station.Systems;
 using Content.Shared.Starshine.CCVar;
 using Content.Shared.Fax.Components;
 using Content.Shared.GameTicking;
+using Content.Shared.Station.Systems;
 using Robust.Server.Player;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
@@ -13,14 +14,14 @@ namespace Content.Server.Starshine.StationGoal
     /// <summary>
     ///     System to spawn paper with station goal.
     /// </summary>
-    public sealed class StationGoalPaperSystem : EntitySystem
+    public sealed partial class StationGoalPaperSystem : EntitySystem
     {
-        [Dependency] private readonly IPrototypeManager _proto = default!;
-        [Dependency] private readonly IRobustRandom _random = default!;
-        [Dependency] private readonly FaxSystem _fax = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
-        [Dependency] private readonly StationSystem _station = default!;
-        [Dependency] private readonly IConfigurationManager _cfg = default!;
+        [Dependency] private IPrototypeManager _proto = default!;
+        [Dependency] private IRobustRandom _random = default!;
+        [Dependency] private FaxSystem _fax = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
+        [Dependency] private StationSystem _station = default!;
+        [Dependency] private IConfigurationManager _cfg = default!;
 
         public override void Initialize()
         {

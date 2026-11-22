@@ -73,4 +73,18 @@ public sealed partial class PowerCellSystem
         // 1 second of charge at the required draw rate.
         return HasCharge((ent, ent.Comp2), ent.Comp1.DrawRate, user, predicted);
     }
+
+    // Starshine-Changes-Start
+    [PublicAPI]
+    public bool TrySetDrawRate(Entity<PowerCellDrawComponent?, PowerCellSlotComponent?> ent, float rate)
+    {
+        // Default to true if we don't have the components.
+        if (!Resolve(ent, ref ent.Comp1, ref ent.Comp2, false))
+            return false;
+
+        ent.Comp1.DrawRate = rate;
+
+        return true;
+    }
+    // Starshine-Changes-End
 }

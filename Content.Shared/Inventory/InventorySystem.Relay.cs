@@ -38,7 +38,7 @@ using Content.Shared.Waypointer.Events;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Wieldable;
 using Content.Shared.Zombies;
-using Content.Shared.Starshine.Eye.NightVision.Systems; // Starshine-NightVision
+//using Content.Shared.Starshine.Eye.NightVision.Systems; // Starshine-NightVision
 
 namespace Content.Shared.Inventory;
 
@@ -104,7 +104,7 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, SolutionScanEvent>(RelayInventoryEvent);
 
         // NightVision-Start
-        SubscribeLocalEvent<InventoryComponent, CanVisionAttemptEvent>(RelayInventoryEvent);
+        //SubscribeLocalEvent<InventoryComponent, CanVisionAttemptEvent>(RelayInventoryEvent);
         // NightVision-End
 
         // ComponentActivatedClientSystems
