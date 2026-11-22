@@ -11,11 +11,11 @@ using Content.Shared.Station.Systems;
 
 namespace Content.Server.Starshine.Access.Systems;
 
-public sealed class AccessOnAlertSystem : EntitySystem
+public sealed partial class AccessOnAlertSystem : EntitySystem
 {
-    [Dependency] private readonly AccessReaderSystem _accessReader = default!;
-    [Dependency] private readonly IPrototypeManager _prototype = default!;
-    [Dependency] private readonly StationSystem _station = default!;
+    [Dependency] private AccessReaderSystem _accessReader = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private StationSystem _station = default!;
 
     public override void Initialize()
     {

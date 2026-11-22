@@ -7,10 +7,10 @@ using Content.Shared.Abilities;
 
 namespace Content.Client.Nyanotrasen.Overlays
 {
-    public sealed class DogVisionOverlay : Overlay
+    public sealed partial class DogVisionOverlay : Overlay
     {
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
-        [Dependency] private readonly IPlayerManager _playerManager = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] IEntityManager _entityManager = default!;
 
 
@@ -21,7 +21,7 @@ namespace Content.Client.Nyanotrasen.Overlays
         public DogVisionOverlay()
         {
             IoCManager.InjectDependencies(this);
-            _dogVisionShader = _prototypeManager.Index<ShaderPrototype>("DogVision").Instance().Duplicate();
+            _dogVisionShader = _prototypeManager.Index(new ProtoId<ShaderPrototype>("DogVision")).Instance().Duplicate();
         }
 
         protected override void Draw(in OverlayDrawArgs args)

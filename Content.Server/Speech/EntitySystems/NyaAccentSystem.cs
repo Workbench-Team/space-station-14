@@ -6,9 +6,9 @@ using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed class NyaAccentSystem : EntitySystem
+public sealed partial class NyaAccentSystem : EntitySystem
 {
-    [Dependency] private readonly IRobustRandom _random = default!;
+    [Dependency] private IRobustRandom _random = default!;
 
     private static readonly Dictionary<string, string> DirectReplacements = new() {
         {"иди нахуй", "хиииссс" },
@@ -51,6 +51,8 @@ public sealed class NyaAccentSystem : EntitySystem
         "мррр"
     }.AsReadOnly();
 
+    private static readonly Regex SentenceEndRegex = new ("[!?.]");
+
     public override void Initialize()
     {
         base.Initialize();
@@ -75,7 +77,7 @@ public sealed class NyaAccentSystem : EntitySystem
                 string insert = _random.Pick(Ending);
 
                 // Checking end of the sentence to spaces and punctuation marks
-                if(Regex.Matches(last_sym, "[!?.]").Count > 0)
+                if(SentenceEndRegex.IsMatch(last_sym))
                 {
                     punct_mark = last_sym;
                     new_s = new_s.Remove(new_s.Length-1);

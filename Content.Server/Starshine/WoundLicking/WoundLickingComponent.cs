@@ -23,7 +23,7 @@ namespace Content.Server.Starshine.WoundLicking
         /// Max possible bleeding reduce. Human max bleeding is 20f, many weapons deals near 15f bleeding
         /// </summary>
         [DataField]
-        public float MaxHeal { get; set; } = 15f;
+        public float MaxHeal { get; set; } = 2.5f;
 
         /// <summary>
         /// How long it requires to lick wounds

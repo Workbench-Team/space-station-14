@@ -62,6 +62,7 @@
     tableClimbMultiplier: 0.5
   - type: Wagging
     action: ActionToggleWaggingFelinid
+  - type: WoundLicking
   - type: FlashableModifier
     durationMultiplier: 1.5
     slowdownMultiplier: 0.75

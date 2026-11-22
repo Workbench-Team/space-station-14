@@ -10,9 +10,12 @@
     sprite: Mobs/Species/Human/organs.rsi
     layers:
     - state: tongue
-  - type: TargetAction
-  - type: EntityTargetAction
-    whitelist:
-      components:
-      - HumanoidProfile
+      map: ["enum.ActionVisuals.Icon"]
+  # - type: TargetAction
+  # - type: EntityTargetAction
+    # whitelist:
+      # components:
+      # - HumanoidProfile
+    # event: !type:WoundLickingActionEvent
+  - type: InstantAction
     event: !type:WoundLickingActionEvent

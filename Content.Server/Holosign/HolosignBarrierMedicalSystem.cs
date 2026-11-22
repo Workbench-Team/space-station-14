@@ -1,27 +1,15 @@
-using Content.Server.Construction;
 using Content.Server.Popups;
-using Content.Shared.Examine;
 using Content.Shared.Holosign;
 using Content.Shared.Interaction;
-using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Timing;
-using Content.Shared.Interaction;
-using Robust.Shared.Physics.Components;
-using Robust.Shared.Physics.Events;
-using Robust.Shared.Physics.Systems;
-using Robust.Server.GameObjects;
 
 namespace Content.Server.Holosign
 {
-    public sealed class HolosignBarrierMedicalSystem : EntitySystem
+    public sealed partial class HolosignBarrierMedicalSystem : EntitySystem
     {
-        [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-        [Dependency] private readonly IEntityManager _entManager = default!;
-        [Dependency] private readonly SharedInteractionSystem _interactionSystem = default!;
-        [Dependency] private readonly PopupSystem _popup = default!;
+        [Dependency] private IEntityManager _entManager = default!;
+        [Dependency] private SharedInteractionSystem _interactionSystem = default!;
 
         public override void Initialize()
         {

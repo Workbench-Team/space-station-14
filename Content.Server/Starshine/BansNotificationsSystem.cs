@@ -28,10 +28,10 @@ namespace Content.Server.Arumoon.BansNotifications
             string reason, NoteSeverity severity, string adminusername);
     }
 
-    public sealed class BansNotificationsSystem : EntitySystem, IBansNotificationsSystem
+    public sealed partial class BansNotificationsSystem : EntitySystem, IBansNotificationsSystem
     {
-        [Dependency] private readonly IConfigurationManager _config = default!;
-        [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+        [Dependency] private IConfigurationManager _config = default!;
+        [Dependency] private IPrototypeManager _prototypeManager = default!;
         private ISawmill _sawmill = default!;
         private readonly HttpClient _httpClient = new();
         private string _webhookUrl = String.Empty;

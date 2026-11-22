@@ -9,6 +9,6 @@ public sealed partial class WoundLickingDoAfterEvent : SimpleDoAfterEvent
 {
 }
 
-public sealed partial class WoundLickingActionEvent : EntityTargetActionEvent
-{
-}
+//public sealed partial class WoundLickingActionEvent : EntityTargetActionEvent;
+
+public sealed partial class WoundLickingActionEvent : InstantActionEvent;

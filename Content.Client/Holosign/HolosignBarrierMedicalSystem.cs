@@ -4,9 +4,9 @@ using Robust.Client.GameObjects;
 
 namespace Content.Client.Holosign;
 
-public sealed class HolosignBarrierMedicalSystem : EntitySystem
+public sealed partial class HolosignBarrierMedicalSystem : EntitySystem
 {
-    [Dependency] private readonly IEntityManager _entManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     public override void Initialize()
     {

@@ -14,10 +14,9 @@ using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.Server.Starshine.AdditionalMap;
 
-public sealed class StationAdditionalMapSystem : EntitySystem
+public sealed partial class StationAdditionalMapSystem : EntitySystem
 {
-    [Dependency] private readonly MapSystem _map = default!;
-    [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MapLoaderSystem _mapLoader = default!;
 
     public override void Initialize()
     {

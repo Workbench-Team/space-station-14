@@ -35,7 +35,7 @@ namespace Content.Server.Starshine.WoundLicking
             SubscribeLocalEvent<WoundLickingComponent, ComponentInit>(OnInit);
             SubscribeLocalEvent<WoundLickingComponent, ComponentRemove>(OnRemove);
             SubscribeLocalEvent<WoundLickingComponent, WoundLickingDoAfterEvent>(OnDoAfter);
-            SubscribeLocalEvent<WoundLickingActionEvent>(OnActionPerform);
+            SubscribeLocalEvent<WoundLickingComponent, WoundLickingActionEvent>(OnActionPerform);
         }
 
         private void OnInit(EntityUid uid, WoundLickingComponent comp, ComponentInit args)
@@ -48,20 +48,20 @@ namespace Content.Server.Starshine.WoundLicking
             _actionsSystem.RemoveAction(uid, comp.WoundLickingActionEntity);
         }
 
-        protected void OnActionPerform(WoundLickingActionEvent args)
+        private void OnActionPerform(Entity<WoundLickingComponent> ent, ref WoundLickingActionEvent args)
         {
             if (args.Handled)
                 return;
 
             args.Handled = true;
             var performer = args.Performer;
-            var target = args.Target;
+            //var target = args.Target;
 
             // Ensure components
             if (
                 !TryComp<WoundLickingComponent>(performer, out var woundLicking) ||
-                !TryComp<BloodstreamComponent>(target, out var bloodstream) ||
-                !TryComp<MobStateComponent>(target, out var mobState)
+                !TryComp<BloodstreamComponent>(performer, out var bloodstream) ||
+                !TryComp<MobStateComponent>(performer, out var mobState)
             )
                 return;
 
@@ -70,7 +70,7 @@ namespace Content.Server.Starshine.WoundLicking
                 return;
 
             // Check "CanApplyOnSelf" field
-            if (performer == target & !woundLicking.CanApplyOnSelf)
+            /*if (performer == target & !woundLicking.CanApplyOnSelf)
             {
                 _popupSystem.PopupEntity(Loc.GetString("lick-wounds-yourself-impossible"),
                     performer, Filter.Entities(performer), true);
@@ -84,14 +84,20 @@ namespace Content.Server.Starshine.WoundLicking
                     performer, Filter.Entities(performer), true);
                 return;
             }
+            */
 
             if (woundLicking.ReagentWhitelist.Any() &&
-                !woundLicking.ReagentWhitelist.Contains(bloodstream.BloodSolutionName)
+                !woundLicking.ReagentWhitelist.Contains(bloodstream.BloodReferenceSolution.FirstOrDefault().Reagent.Prototype)
             ) return;
 
             // Check bloodstream
             if (bloodstream.BleedAmount == 0)
             {
+                _popupSystem.PopupEntity(Loc.GetString("lick-wounds-yourself-no-wounds"),
+                    performer, performer);
+                return;
+
+                /*
                 if (performer == target)
                 {
                     _popupSystem.PopupEntity(Loc.GetString("lick-wounds-yourself-no-wounds"),
@@ -101,13 +107,14 @@ namespace Content.Server.Starshine.WoundLicking
                 _popupSystem.PopupEntity(Loc.GetString("lick-wounds-performer-no-wounds", ("target", target)),
                     performer, performer);
                 return;
+                */
             }
 
             // Popup
 
 
-            if (target == performer)
-            {
+            //if (target == performer)
+            //{
                 // Applied on yourself
                 var performerIdentity = Identity.Entity(performer, EntityManager);
                 var otherFilter = Filter.Pvs(performer, entityManager: EntityManager)
@@ -117,6 +124,7 @@ namespace Content.Server.Starshine.WoundLicking
                 performer, performer);
                 _popupSystem.PopupEntity(Loc.GetString("lick-wounds-yourself-other-begin", ("performer", performerIdentity)),
                     performer, otherFilter, true);
+                /*
             }
             else
             {
@@ -132,10 +140,10 @@ namespace Content.Server.Starshine.WoundLicking
                     target, target);
                 _popupSystem.PopupEntity(Loc.GetString("lick-wounds-other-begin", ("performer", performerIdentity), ("target", targetIdentity)),
                     performer, otherFilter, true);
-            }
+            }*/
 
             // DoAfter
-            _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, performer, woundLicking.Delay, new WoundLickingDoAfterEvent(), performer, target: target)
+            _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, performer, woundLicking.Delay, new WoundLickingDoAfterEvent(), performer, target: performer)
             {
                 BreakOnMove = true,
                 BreakOnDamage = true
@@ -162,7 +170,8 @@ namespace Content.Server.Starshine.WoundLicking
 
             var bloodstream = target.Comp;
             var healed = bloodstream.BleedAmount;
-            if (comp.MaxHeal - bloodstream.BleedAmount < 0) healed = comp.MaxHeal;
+            if (comp.MaxHeal - bloodstream.BleedAmount < 0)
+                healed = comp.MaxHeal;
 /*            var chance = comp.DiseaseChance * (1 / comp.MaxHeal * healed);
 
             if (comp.DiseaseChance > 0f & comp.PossibleDiseases.Any())
