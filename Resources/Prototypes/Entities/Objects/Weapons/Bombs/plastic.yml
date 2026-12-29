@@ -105,7 +105,7 @@
 # Starshine-end
 
 - type: entity
-  parent: [ BasePlasticExplosive, BaseSecurityCargoContraband ]
+  parent: [ BasePlasticExplosive, BaseCargoContraband ]
   id: SeismicCharge
   name: seismic charge
   description: Concussion based explosive designed to destroy large amounts of rock.

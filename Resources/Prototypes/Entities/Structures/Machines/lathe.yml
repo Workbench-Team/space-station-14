@@ -316,11 +316,13 @@
     - RoboticsStatic
     - BorgModulesStatic
     - BorgLimbsStatic
+    - PowerCellsStatic
     dynamicPacks:
     - Robotics
     - BorgModules
     - MechParts
     - MechEquipment
+    - PowerCells
 # Starshine-start
     - Modsuits
     #- MechPartsAdvanced

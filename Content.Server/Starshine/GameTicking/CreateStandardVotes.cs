@@ -17,7 +17,7 @@ public sealed partial class ServerGameTicker
             SendServerMessage(Loc.GetString("game-ticker-standard-votes"));
             var mgr = IoCManager.Resolve<IVoteManager>();
             mgr.CreateStandardVote(null, StandardVoteType.Preset);
-            mgr.CreateStandardVote(null, StandardVoteType.Map);
+            //mgr.CreateStandardVote(null, StandardVoteType.Map);
         }
     }
 }

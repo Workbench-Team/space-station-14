@@ -13,6 +13,7 @@ using Content.Shared.Chat;
 using Content.Shared.Communications;
 using Content.Shared.Database;
 using Content.Shared.DeviceNetwork.Components;
+using Content.Shared.GameTicking;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Popups;
 using Content.Shared.Screens;
@@ -21,344 +22,350 @@ using Robust.Server.GameObjects;
 using Robust.Shared.Audio;
 using Robust.Shared.Configuration;
 
-namespace Content.Server.Communications
+namespace Content.Server.Communications;
+
+public sealed partial class CommunicationsConsoleSystem : EntitySystem
 {
-    public sealed partial class CommunicationsConsoleSystem : EntitySystem
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
+    [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
+    [Dependency] private ChatSystem _chatSystem = default!;
+    [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
+    [Dependency] private EmergencyShuttleSystem _emergency = default!;
+    [Dependency] private IdentitySystem _identity = default!;
+    [Dependency] private PopupSystem _popupSystem = default!;
+    [Dependency] private RoundEndSystem _roundEndSystem = default!;
+    [Dependency] private StationSystem _stationSystem = default!;
+    [Dependency] private UserInterfaceSystem _uiSystem = default!;
+    [Dependency] private IdCardSystem _idCardSystem = default!; // Starshine-Dependency
+
+    private const float UIUpdateInterval = 5.0f;
+
+    private TimeSpan _emergencyShuttleUnlockTime;
+
+    public override void Initialize()
     {
-        [Dependency] private IAdminLogManager _adminLogger = default!;
-        [Dependency] private IConfigurationManager _cfg = default!;
-        [Dependency] private AccessReaderSystem _accessReaderSystem = default!;
-        [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
-        [Dependency] private ChatSystem _chatSystem = default!;
-        [Dependency] private DeviceNetworkSystem _deviceNetworkSystem = default!;
-        [Dependency] private EmergencyShuttleSystem _emergency = default!;
-        [Dependency] private IdentitySystem _identity = default!;
-        [Dependency] private PopupSystem _popupSystem = default!;
-        [Dependency] private RoundEndSystem _roundEndSystem = default!;
-        [Dependency] private StationSystem _stationSystem = default!;
-        [Dependency] private UserInterfaceSystem _uiSystem = default!;
-        [Dependency] private IdCardSystem _idCardSystem = default!; // Starshine-Dependency
+        Subs.CVar(_cfg, CCVars.EmergencyShuttleCallUnlockTime, OnCFGValueChanged, true);
+        SubscribeLocalEvent<RoundEndSystemChangedEvent>(_ => OnGenericBroadcastEvent());
+        SubscribeLocalEvent((ref AlertLevelDelayFinishedEvent ev) => OnGenericBroadcastEvent());
+    }
 
-        private const float UIUpdateInterval = 5.0f;
+    private void OnCFGValueChanged(float value)
+    {
+        _emergencyShuttleUnlockTime = TimeSpan.FromMinutes(value);
+    }
 
-        public override void Initialize()
+    public override void Update(float frameTime)
+    {
+        var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            // All events that refresh the BUI
-            SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
-            SubscribeLocalEvent<RoundEndSystemChangedEvent>(_ => OnGenericBroadcastEvent());
-            SubscribeLocalEvent((ref AlertLevelDelayFinishedEvent ev) => OnGenericBroadcastEvent());
-
-            // Messages from the BUI
-            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleSelectAlertLevelMessage>(OnSelectAlertLevelMessage);
-            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleAnnounceMessage>(OnAnnounceMessage);
-            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleBroadcastMessage>(OnBroadcastMessage);
-            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleCallEmergencyShuttleMessage>(OnCallShuttleMessage);
-            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleRecallEmergencyShuttleMessage>(OnRecallShuttleMessage);
-
-            // On console init, set cooldown
-            SubscribeLocalEvent<CommunicationsConsoleComponent, MapInitEvent>(OnCommunicationsConsoleMapInit);
-        }
-
-        public override void Update(float frameTime)
-        {
-            var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
-            while (query.MoveNext(out var uid, out var comp))
+            // TODO refresh the UI in a less horrible way
+            if (comp.AnnouncementCooldownRemaining >= 0f)
             {
-                // TODO refresh the UI in a less horrible way
-                if (comp.AnnouncementCooldownRemaining >= 0f)
-                {
-                    comp.AnnouncementCooldownRemaining -= frameTime;
-                }
-
-                comp.UIUpdateAccumulator += frameTime;
-
-                if (comp.UIUpdateAccumulator < UIUpdateInterval)
-                    continue;
-
-                comp.UIUpdateAccumulator -= UIUpdateInterval;
-
-                if (_uiSystem.IsUiOpen(uid, CommunicationsConsoleUiKey.Key))
-                    UpdateCommsConsoleInterface(uid, comp);
+                comp.AnnouncementCooldownRemaining -= frameTime;
             }
 
-            base.Update(frameTime);
+            comp.UIUpdateAccumulator += frameTime;
+
+            if (comp.UIUpdateAccumulator < UIUpdateInterval)
+                continue;
+
+            comp.UIUpdateAccumulator -= UIUpdateInterval;
+
+            if (_uiSystem.IsUiOpen(uid, CommunicationsConsoleUiKey.Key))
+                UpdateCommsConsoleInterface(uid, comp);
         }
 
-        public void OnCommunicationsConsoleMapInit(EntityUid uid, CommunicationsConsoleComponent comp, MapInitEvent args)
+        base.Update(frameTime);
+    }
+
+    [SubscribeLocalEvent]
+    public void OnCommunicationsConsoleMapInit(EntityUid uid, CommunicationsConsoleComponent comp, MapInitEvent args)
+    {
+        comp.AnnouncementCooldownRemaining = comp.InitialDelay;
+        UpdateCommsConsoleInterface(uid, comp);
+    }
+
+    /// <summary>
+    /// Update the UI of every comms console.
+    /// </summary>
+    private void OnGenericBroadcastEvent()
+    {
+        var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            comp.AnnouncementCooldownRemaining = comp.InitialDelay;
             UpdateCommsConsoleInterface(uid, comp);
         }
+    }
 
-        /// <summary>
-        /// Update the UI of every comms console.
-        /// </summary>
-        private void OnGenericBroadcastEvent()
+    /// <summary>
+    /// Updates all comms consoles belonging to the station that the alert level was set on
+    /// </summary>
+    /// <param name="args">Alert level changed event arguments</param>
+    [SubscribeLocalEvent]
+    private void OnAlertLevelChanged(ref AlertLevelChangedEvent args)
+    {
+        var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
-            while (query.MoveNext(out var uid, out var comp))
-            {
+            var entStation = _stationSystem.GetOwningStation(uid);
+            if (args.Station == entStation)
                 UpdateCommsConsoleInterface(uid, comp);
-            }
         }
+    }
 
-        /// <summary>
-        /// Updates all comms consoles belonging to the station that the alert level was set on
-        /// </summary>
-        /// <param name="args">Alert level changed event arguments</param>
-        private void OnAlertLevelChanged(ref AlertLevelChangedEvent args)
+    /// <summary>
+    /// Updates the UI for all comms consoles.
+    /// </summary>
+    public void UpdateCommsConsoleInterface()
+    {
+        var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
+        while (query.MoveNext(out var uid, out var comp))
         {
-            var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
-            while (query.MoveNext(out var uid, out var comp))
-            {
-                var entStation = _stationSystem.GetOwningStation(uid);
-                if (args.Station == entStation)
-                    UpdateCommsConsoleInterface(uid, comp);
-            }
+            UpdateCommsConsoleInterface(uid, comp);
         }
+    }
 
-        /// <summary>
-        /// Updates the UI for all comms consoles.
-        /// </summary>
-        public void UpdateCommsConsoleInterface()
+    /// <summary>
+    /// Updates the UI for a particular comms console.
+    /// </summary>
+    public void UpdateCommsConsoleInterface(EntityUid uid, CommunicationsConsoleComponent comp)
+    {
+        // TODO: Use component states and predict the UI
+        _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, new CommunicationsConsoleInterfaceState(
+            CanAnnounce((uid, comp)),
+            CanCallOrRecall(comp),
+            _roundEndSystem.ExpectedCountdownEnd
+        ));
+    }
+
+    private bool CanAnnounce(Entity<CommunicationsConsoleComponent> ent, EntityUid? station = null)
+    {
+        if (station == null)
+            station = _stationSystem.GetOwningStation(ent) ?? EntityUid.Invalid;
+
+        return (station.Value.Valid || ent.Comp.Global) && ent.Comp.AnnouncementCooldownRemaining <= 0f;
+    }
+
+    private bool CanUse(EntityUid user, EntityUid console)
+    {
+        if (TryComp<AccessReaderComponent>(console, out var accessReaderComponent))
         {
-            var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
-            while (query.MoveNext(out var uid, out var comp))
-            {
-                UpdateCommsConsoleInterface(uid, comp);
-            }
+            return _accessReaderSystem.IsAllowed(user, console, accessReaderComponent);
         }
+        return true;
+    }
 
-        /// <summary>
-        /// Updates the UI for a particular comms console.
-        /// </summary>
-        public void UpdateCommsConsoleInterface(EntityUid uid, CommunicationsConsoleComponent comp)
-        {
-            // TODO: Use component states and predict the UI
-            _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, new CommunicationsConsoleInterfaceState(
-                CanAnnounce((uid, comp)),
-                CanCallOrRecall(comp),
-                _roundEndSystem.ExpectedCountdownEnd
-            ));
-        }
+    private bool CanCallOrRecall(CommunicationsConsoleComponent comp)
+    {
+        // Defer to what the round end system thinks we should be able to do.
+        if (_emergency.EmergencyShuttleArrived || !_roundEndSystem.CanCallOrRecall())
+            return false;
 
-        private bool CanAnnounce(Entity<CommunicationsConsoleComponent> ent, EntityUid? station = null)
-        {
-            if (station == null)
-                station = _stationSystem.GetOwningStation(ent) ?? EntityUid.Invalid;
+        if (_emergencyShuttleUnlockTime > _ticker.GetRoundTime())
+            return false;
 
-            return (station.Value.Valid || ent.Comp.Global) && ent.Comp.AnnouncementCooldownRemaining <= 0f;
-        }
+        // Ensure that we can communicate with the shuttle (either call or recall)
+        if (!comp.CanShuttle)
+            return false;
 
-        private bool CanUse(EntityUid user, EntityUid console)
-        {
-            if (TryComp<AccessReaderComponent>(console, out var accessReaderComponent))
-            {
-                return _accessReaderSystem.IsAllowed(user, console, accessReaderComponent);
-            }
+        // Calling shuttle checks
+        if (_roundEndSystem.ExpectedCountdownEnd is null)
             return true;
+
+        // Recalling shuttle checks
+        var recallThreshold = _cfg.GetCVar(CCVars.EmergencyRecallTurningPoint);
+
+        // shouldn't really be happening if we got here
+        if (_roundEndSystem.ShuttleTimeLeft is not { } left
+            || _roundEndSystem.ExpectedShuttleLength is not { } expected)
+            return false;
+
+        return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnSelectAlertLevelMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleSelectAlertLevelMessage message)
+    {
+        if (message.Actor is not { Valid: true } mob)
+            return;
+
+        if (!CanUse(mob, uid))
+        {
+            _popupSystem.PopupCursor(Loc.GetString("comms-console-permission-denied"), message.Actor, PopupType.Medium);
+            return;
         }
 
-        private bool CanCallOrRecall(CommunicationsConsoleComponent comp)
+        var stationUid = _stationSystem.GetOwningStation(uid);
+        if (stationUid != null)
         {
-            // Defer to what the round end system thinks we should be able to do.
-            if (_emergency.EmergencyShuttleArrived || !_roundEndSystem.CanCallOrRecall())
-                return false;
-
-            // Ensure that we can communicate with the shuttle (either call or recall)
-            if (!comp.CanShuttle)
-                return false;
-
-            // Calling shuttle checks
-            if (_roundEndSystem.ExpectedCountdownEnd is null)
-                return true;
-
-            // Recalling shuttle checks
-            var recallThreshold = _cfg.GetCVar(CCVars.EmergencyRecallTurningPoint);
-
-            // shouldn't really be happening if we got here
-            if (_roundEndSystem.ShuttleTimeLeft is not { } left
-                || _roundEndSystem.ExpectedShuttleLength is not { } expected)
-                return false;
-
-            return !(left.TotalSeconds / expected.TotalSeconds < recallThreshold);
+            _alertLevelSystem.SetLevel(stationUid.Value, message.Level);
         }
+    }
 
-        private void OnSelectAlertLevelMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleSelectAlertLevelMessage message)
+    [SubscribeLocalEvent]
+    private void OnAnnounceMessage(EntityUid uid, CommunicationsConsoleComponent comp,
+        CommunicationsConsoleAnnounceMessage message)
+    {
+        var maxLength = _cfg.GetCVar(CCVars.ChatMaxAnnouncementLength);
+        var msg = SharedChatSystem.SanitizeAnnouncement(message.Message, maxLength);
+        var author = Loc.GetString("comms-console-announcement-unknown-sender");
+        SoundSpecifier specificAnnouncement = new SoundPathSpecifier("/Audio/Starshine/Announcements/Console/command.ogg");
+        if (message.Actor is { Valid: true } mob)
         {
-            if (message.Actor is not { Valid: true } mob)
+            if (!CanAnnounce((uid, comp)))
                 return;
 
             if (!CanUse(mob, uid))
             {
-                _popupSystem.PopupCursor(Loc.GetString("comms-console-permission-denied"), message.Actor, PopupType.Medium);
+                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
                 return;
             }
 
-            var stationUid = _stationSystem.GetOwningStation(uid);
-            if (stationUid != null)
+            author = _identity.GetIdentityShortInfo(mob, uid) ?? author;
+
+            // Starshine-Announcements-start
+            const string aiNameLocId = "job-name-station-ai";
+
+            if (_idCardSystem.TryFindIdCard(mob, out var id) &&
+                TryComp<CommunicationsConsoleAnnounceComponent>(uid, out var announceComp))
             {
-                _alertLevelSystem.SetLevel(stationUid.Value, message.Level);
-            }
-        }
+                var jobIcon = id.Value.Comp.JobIcon.Id;
+                const string prefix = "JobIcon";
 
-        private void OnAnnounceMessage(EntityUid uid, CommunicationsConsoleComponent comp,
-            CommunicationsConsoleAnnounceMessage message)
-        {
-            var maxLength = _cfg.GetCVar(CCVars.ChatMaxAnnouncementLength);
-            var msg = SharedChatSystem.SanitizeAnnouncement(message.Message, maxLength);
-            var author = Loc.GetString("comms-console-announcement-unknown-sender");
-            SoundSpecifier specificAnnouncement = new SoundPathSpecifier("/Audio/Starshine/Announcements/Console/command.ogg");
-            if (message.Actor is { Valid: true } mob)
-            {
-                if (!CanAnnounce((uid, comp)))
-                    return;
+                var jobName = jobIcon.StartsWith(prefix) ? jobIcon[prefix.Length..] : jobIcon;
 
-                if (!CanUse(mob, uid))
-                {
-                    _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
-                    return;
-                }
-
-                author = _identity.GetIdentityShortInfo(mob, uid) ?? author;
-
-                // Starshine-Announcements-start
-                const string aiNameLocId = "job-name-station-ai";
-
-                if (_idCardSystem.TryFindIdCard(mob, out var id) &&
-                    TryComp<CommunicationsConsoleAnnounceComponent>(uid, out var announceComp))
-                {
-                    var jobIcon = id.Comp.JobIcon.Id;
-                    const string prefix = "JobIcon";
-
-                    var jobName = jobIcon.StartsWith(prefix) ? jobIcon[prefix.Length..] : jobIcon;
-
-                    if (announceComp.JobSpecialAnnounceList.Contains(jobName) &&
-                        TryComp<AccessComponent>(id, out var accessComponent) &&
-                        accessComponent.Tags.Contains(jobName))
-                    {
-                        specificAnnouncement =
-                            new SoundPathSpecifier($"/Audio/Starshine/Announcements/Console/{jobName.ToLower()}.ogg");
-                    }
-                }
-                else if (author != null && author.Contains(Loc.GetString(aiNameLocId)))
+                if (announceComp.JobSpecialAnnounceList.Contains(jobName) &&
+                    TryComp<AccessComponent>(id, out var accessComponent) &&
+                    accessComponent.Tags.Contains(jobName))
                 {
                     specificAnnouncement =
-                        new SoundPathSpecifier("/Audio/Starshine/Announcements/Console/ai.ogg");
+                        new SoundPathSpecifier($"/Audio/Starshine/Announcements/Console/{jobName.ToLower()}.ogg");
                 }
-                // Starshine-Announcements-end
             }
-
-            comp.AnnouncementCooldownRemaining = comp.Delay;
-            UpdateCommsConsoleInterface(uid, comp);
-
-            var ev = new CommunicationConsoleAnnouncementEvent(uid, comp, msg, message.Actor);
-            RaiseLocalEvent(ref ev);
-
-            // allow admemes with vv
-            Loc.TryGetString(comp.Title, out var title);
-            title ??= comp.Title;
-
-            var signature = comp.AnnounceSentBy ? author : null;
-            var scope = comp.Global ? "global" : "station";
-
-            if (comp.Global)
-                _chatSystem.DispatchGlobalAnnouncement(msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, signature: signature);
-            else
-                _chatSystem.DispatchStationAnnouncement(uid, msg, title, announcementSound: specificAnnouncement, colorOverride: comp.Color, signature: signature);
-
-            if (signature != null)
-                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following {scope} announcement as {signature}: {msg}");
-            else
-                _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following {scope} announcement: {msg}");
+            else if (author.Contains(Loc.GetString(aiNameLocId)))
+            {
+                specificAnnouncement =
+                    new SoundPathSpecifier("/Audio/Starshine/Announcements/Console/ai.ogg");
+            }
+            // Starshine-Announcements-end
         }
 
-        private void OnBroadcastMessage(EntityUid uid, CommunicationsConsoleComponent component, CommunicationsConsoleBroadcastMessage message)
-        {
-            if (message.Actor is { Valid: true } mob && !CanUse(mob, uid))
-            {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, mob);
-                return;
-            }
+        comp.AnnouncementCooldownRemaining = comp.Delay;
+        UpdateCommsConsoleInterface(uid, comp);
 
-            if (!TryComp<DeviceNetworkComponent>(uid, out var net))
-                return;
+        var ev = new CommunicationConsoleAnnouncementEvent(uid, comp, msg, message.Actor);
+        RaiseLocalEvent(ref ev);
 
-            var payload = new ScreenTextPayload
-            {
-                Text = message.Message,
-            };
+        // allow admemes with vv
+        Loc.TryGetString(comp.Title, out var title);
+        title ??= comp.Title;
 
-            _deviceNetworkSystem.SendPacket(uid, null, ref payload, net.TransmitFrequency);
+        var signature = comp.AnnounceSentBy ? author : null;
+        var scope = comp.Global ? "global" : "station";
 
-            _adminLogger.Add(LogType.DeviceNetwork, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following broadcast: {message.Message:msg}");
-        }
+        if (comp.Global)
+            _chatSystem.DispatchGlobalAnnouncement(msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, signature: signature);
+        else
+            _chatSystem.DispatchStationAnnouncement(uid, msg, title, announcementSound: specificAnnouncement, colorOverride: comp.Color, signature: signature); // Starshine-Announcements: Added "announcementSound: specificAnnouncement" param
 
-        private void OnCallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleCallEmergencyShuttleMessage message)
-        {
-            if (!CanCallOrRecall(comp))
-                return;
-
-            var mob = message.Actor;
-
-            if (!CanUse(mob, uid))
-            {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
-                return;
-            }
-
-            var ev = new CommunicationConsoleCallShuttleAttemptEvent(uid, comp, mob);
-            RaiseLocalEvent(ref ev);
-            if (ev.Cancelled)
-            {
-                _popupSystem.PopupEntity(ev.Reason ?? Loc.GetString("comms-console-shuttle-unavailable"), uid, message.Actor);
-                return;
-            }
-
-            _roundEndSystem.RequestRoundEnd(mob, uid);
-            _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has called the shuttle.");
-        }
-
-        private void OnRecallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleRecallEmergencyShuttleMessage message)
-        {
-            if (!CanCallOrRecall(comp))
-                return;
-
-            var mob = message.Actor;
-
-            if (!CanUse(mob, uid))
-            {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
-                return;
-            }
-
-            _roundEndSystem.CancelRoundEndCountdown(mob, uid);
-            _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(message.Actor):player} has recalled the shuttle.");
-        }
+        if (signature != null)
+            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following {scope} announcement as {signature}: {msg}");
+        else
+            _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following {scope} announcement: {msg}");
     }
 
-    /// <summary>
-    /// Raised on announcement
-    /// </summary>
-    [ByRefEvent]
-    public record struct CommunicationConsoleAnnouncementEvent(EntityUid Uid, CommunicationsConsoleComponent Component, string Text, EntityUid? Sender)
+    [SubscribeLocalEvent]
+    private void OnBroadcastMessage(EntityUid uid, CommunicationsConsoleComponent component, CommunicationsConsoleBroadcastMessage message)
     {
-        public EntityUid Uid = Uid;
-        public CommunicationsConsoleComponent Component = Component;
-        public EntityUid? Sender = Sender;
-        public string Text = Text;
+        if (message.Actor is { Valid: true } mob && !CanUse(mob, uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, mob);
+            return;
+        }
+
+        if (!TryComp<DeviceNetworkComponent>(uid, out var net))
+            return;
+
+        var payload = new ScreenTextPayload
+        {
+            Text = message.Message,
+        };
+
+        _deviceNetworkSystem.SendPacket(uid, null, ref payload, net.TransmitFrequency);
+
+        _adminLogger.Add(LogType.DeviceNetwork, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following broadcast: {message.Message:msg}");
     }
 
-    /// <summary>
-    /// Raised on shuttle call attempt. Can be cancelled
-    /// </summary>
-    [ByRefEvent]
-    public record struct CommunicationConsoleCallShuttleAttemptEvent(EntityUid Uid, CommunicationsConsoleComponent Component, EntityUid? Sender)
+    [SubscribeLocalEvent]
+    private void OnCallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleCallEmergencyShuttleMessage message)
     {
-        public bool Cancelled = false;
-        public EntityUid Uid = Uid;
-        public CommunicationsConsoleComponent Component = Component;
-        public EntityUid? Sender = Sender;
-        public string? Reason;
+        if (!CanCallOrRecall(comp))
+            return;
+
+        var mob = message.Actor;
+
+        if (!CanUse(mob, uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
+            return;
+        }
+
+        var ev = new CommunicationConsoleCallShuttleAttemptEvent(uid, comp, mob);
+        RaiseLocalEvent(ref ev);
+        if (ev.Cancelled)
+        {
+            _popupSystem.PopupEntity(ev.Reason ?? Loc.GetString("comms-console-shuttle-unavailable"), uid, message.Actor);
+            return;
+        }
+
+        _roundEndSystem.RequestRoundEnd(mob, uid);
+        _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(mob):player} has called the shuttle.");
     }
+
+    [SubscribeLocalEvent]
+    private void OnRecallShuttleMessage(EntityUid uid, CommunicationsConsoleComponent comp, CommunicationsConsoleRecallEmergencyShuttleMessage message)
+    {
+        if (!CanCallOrRecall(comp))
+            return;
+
+        var mob = message.Actor;
+
+        if (!CanUse(mob, uid))
+        {
+            _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
+            return;
+        }
+
+        _roundEndSystem.CancelRoundEndCountdown(mob, uid);
+        _adminLogger.Add(LogType.Action, LogImpact.High, $"{ToPrettyString(message.Actor):player} has recalled the shuttle.");
+    }
+}
+
+/// <summary>
+/// Raised on announcement
+/// </summary>
+[ByRefEvent]
+public record struct CommunicationConsoleAnnouncementEvent(EntityUid Uid, CommunicationsConsoleComponent Component, string Text, EntityUid? Sender)
+{
+    public EntityUid Uid = Uid;
+    public CommunicationsConsoleComponent Component = Component;
+    public EntityUid? Sender = Sender;
+    public string Text = Text;
+}
+
+/// <summary>
+/// Raised on shuttle call attempt. Can be cancelled
+/// </summary>
+[ByRefEvent]
+public record struct CommunicationConsoleCallShuttleAttemptEvent(EntityUid Uid, CommunicationsConsoleComponent Component, EntityUid? Sender)
+{
+    public bool Cancelled = false;
+    public EntityUid Uid = Uid;
+    public CommunicationsConsoleComponent Component = Component;
+    public EntityUid? Sender = Sender;
+    public string? Reason;
 }
