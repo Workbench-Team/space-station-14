@@ -18,10 +18,12 @@
   id: BoxMagazineLightRifleRubber
   description: A box full of .30 rifle (practice) magazines.
   components:
-  - type: StorageFill
-    contents:
-      - id: MagazineLightRifleRubber
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MagazineLightRifleRubber
+          amount: 4
 
 # Pistol
 - type: entity
@@ -30,10 +32,12 @@
   id: BoxMagazinePistolRubber
   description: A box full of pistol .35 auto (rubber) magazines.
   components:
-  - type: StorageFill
-    contents:
-      - id: MagazinePistolRubber
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MagazinePistolRubber
+          amount: 4
 
 - type: entity
   name: box of machine pistol .35 auto (rubber) magazines
@@ -41,10 +45,12 @@
   id: BoxMagazinePistolHighCapacityRubber
   description: A box full of machine pistol .35 auto (rubber) magazines.
   components:
-  - type: StorageFill
-    contents:
-      - id: MagazinePistolHighCapacityRubber
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MagazinePistolHighCapacityRubber
+          amount: 4
 
 - type: entity
   name: box of SMG .35 auto (rubber) magazines
@@ -52,10 +58,12 @@
   id: BoxMagazinePistolSubMachineGunRubber
   description: A box full of SMG .35 auto (rubber) magazines.
   components:
-  - type: StorageFill
-    contents:
-      - id: MagazinePistolSubMachineGunRubber
-        amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MagazinePistolSubMachineGunRubber
+          amount: 3
 
 # Rifle
 - type: entity
@@ -64,7 +72,9 @@
   id: BoxMagazineRifleRubber
   description: A box full of .20 rifle (rubber) magazines.
   components:
-  - type: StorageFill
-    contents:
-      - id: MagazineRifleRubber
-        amount: 4
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: MagazineRifleRubber
+          amount: 4

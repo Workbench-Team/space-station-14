@@ -24,10 +24,12 @@
   id: BoxCursedKatana
   description: A box full of medpens.
   components:
-  - type: StorageFill
-    contents:
-      - id: KatanacursedShard
-      - id: ClothingOuterDogi
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: KatanacursedShard
+        - id: ClothingOuterDogi
   - type: Storage
     maxItemSize: Normal
 
@@ -37,12 +39,14 @@
   id: BoxAMRE
   description: A box of new generation army rations.
   components:
-  - type: StorageFill
-    contents:
-      - id: SalineMedipen
-        amount: 3
-      - id: NutrimentMedipen
-        amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: SalineMedipen
+          amount: 3
+        - id: NutrimentMedipen
+          amount: 3
   - type: Sprite
     layers:
       - state: box_olive

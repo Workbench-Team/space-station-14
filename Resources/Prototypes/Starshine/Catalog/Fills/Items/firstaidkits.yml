@@ -1,0 +1,14 @@
+- type: entity
+  id: MedkitDeathsquadFilled
+  suffix: Filled
+  parent: MedkitCombat
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: HandheldHealthAnalyzer
+        - id: CombatMedipen
+          amount: 3
+        - id: Stimpack
+          amount: 3

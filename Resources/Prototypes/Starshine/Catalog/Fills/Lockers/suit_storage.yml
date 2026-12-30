@@ -4,14 +4,21 @@
   parent: SuitStorageBase
   suffix: Brigmedic
   components:
-  - type: StorageFill
-    contents:
-        - id: NitrogenTankFilled
-        - id: OxygenTankFilled
-        - id: ClothingOuterHardsuitBrigmedic
-        - id: ClothingMaskBreath
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStorageBrigmedic
   - type: AccessReader
     access: [["Security"]]
+
+- type: entityTable
+  id: FillSuitStorageBrigmedic
+  table: !type:AllSelector
+    children:
+    - id: NitrogenTankFilled
+    - id: OxygenTankFilled
+    - id: ClothingOuterHardsuitBrigmedic
+    - id: ClothingMaskBreath
 
 #CentralCommand hardsuit
 - type: entity
@@ -19,28 +26,42 @@
   parent: SuitStorageBase
   suffix: CentralCommand
   components:
-  - type: StorageFill
-    contents:
-        - id: NitrogenTankFilled
-        - id: OxygenTankFilled
-        - id: ClothingOuterHardsuitCentcom
-        - id: ClothingMaskGasCentcom
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStorageCentcom
   - type: AccessReader
     access: [["CentralCommand"]]
+
+- type: entityTable
+  id: FillSuitStorageCentcom
+  table: !type:AllSelector
+    children:
+    - id: NitrogenTankFilled
+    - id: OxygenTankFilled
+    - id: ClothingOuterHardsuitCentcom
+    - id: ClothingMaskGasCentcom
 
 - type: entity
   id: SuitStorageCentcomConsultant
   parent: SuitStorageBase
   suffix: Consultant
   components:
-  - type: StorageFill
-    contents:
-        - id: NitrogenTankFilled
-        - id: OxygenTankFilled
-        - id: ClothingOuterHardsuitCentcomConsultant
-        - id: ClothingMaskGasCentcom
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStorageCentcomConsultant
   - type: AccessReader
     access: [["CentralCommand"]]
+
+- type: entityTable
+  id: FillSuitStorageCentcomConsultant
+  table: !type:AllSelector
+    children:
+    - id: NitrogenTankFilled
+    - id: OxygenTankFilled
+    - id: ClothingOuterHardsuitCentcomConsultant
+    - id: ClothingMaskGasCentcom
 
 #Shyttle Pilot hardsuit
 - type: entity
@@ -48,12 +69,19 @@
   parent: SuitStorageBase
   suffix: Pilot
   components:
-  - type: StorageFill
-    contents:
-        - id: NitrogenTankFilled
-        - id: OxygenTankFilled
-        - id: ClothingShoesBootsMag
-        - id: ClothingOuterHardsuitShuttlePilot
-        - id: ClothingMaskBreath
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: FillSuitStoragePilot
   - type: AccessReader
     access: [["Security"]]
+
+- type: entityTable
+  id: FillSuitStoragePilot
+  table: !type:AllSelector
+    children:
+    - id: NitrogenTankFilled
+    - id: OxygenTankFilled
+    - id: ClothingShoesBootsMag
+    - id: ClothingOuterHardsuitShuttlePilot
+    - id: ClothingMaskBreath

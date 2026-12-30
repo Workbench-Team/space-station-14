@@ -2,7 +2,8 @@
   id: CrateMaterialModCore
   parent: CrateGenericSteel
   components:
-  - type: StorageFill
-    contents:
-      - id: ModsuitCoreEnergy
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: ModsuitCoreEnergy
         amount: 2

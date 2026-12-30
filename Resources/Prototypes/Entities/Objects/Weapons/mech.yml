@@ -129,7 +129,7 @@
     state: mecha_scatter
   - type: Gun
     soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
+      path: /Audio/Weapons/Guns/Gunshots/hushpup.ogg
     fireRate: 2
   - type: BatteryAmmoProvider
     proto: BulletAntiMateriel
@@ -161,8 +161,6 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
-    soundEmpty:
-      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
 
 - type: entity
   name: Tesla Cannon P-X
@@ -370,8 +368,6 @@
     - FullAuto
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
-    soundEmpty:
-      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
   - type: BatteryAmmoProvider
     proto: BulletRifle
     fireCost: 10
@@ -590,11 +586,11 @@
   parent: WeaponCutterAdv
   id: WeaponCutter9000
   description: A self-defense weapon that exhausts organic targets, weakening them until they collapse.
-  components:
-  - type: Item
-    size: Ginormous
-  - type: BatteryAmmoProvider
-    fireCost: 600
-  - type: BatterySelfRecharger
-    autoRecharge: true
-    autoRechargeRate: 40
+  # components:
+  # - type: Item
+    # size: Ginormous
+  # - type: BatteryAmmoProvider
+    # fireCost: 600
+  # - type: BatterySelfRecharger
+    # autoRecharge: true
+    # autoRechargeRate: 40

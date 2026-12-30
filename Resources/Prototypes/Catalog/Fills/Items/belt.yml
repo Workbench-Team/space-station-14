@@ -67,21 +67,6 @@
       storagebase: !type:NestedSelector
         tableId: BeltSecurityEntityTable
 
-# Starshine-start
-- type: entity
-  id: ClothingBeltERTSecurityFilled
-  parent: ClothingBeltSecurity
-  suffix: Filled
-  components:
-  - type: StorageFill
-    contents:
-      - id: GrenadeFlashBang
-      - id: TearGasGrenade
-      - id: TelescopicBaton
-      - id: Handcuffs
-      - id: Handcuffs
-# Starshine-end
-
 - type: entity
   id: ClothingBeltSecurityWebbingFilled
   parent: ClothingBeltSecurityWebbing

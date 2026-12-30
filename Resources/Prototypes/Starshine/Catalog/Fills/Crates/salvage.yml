@@ -6,7 +6,9 @@
   description: Contains one advanced plasma cutter and bluespace ore bag.
   # TODO add contents.
   components:
-  - type: StorageFill
-    contents:
-    - id: WeaponCutterAdv
-    - id: OreBagOfHolding
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: WeaponCutterAdv
+        - id: OreBagOfHolding

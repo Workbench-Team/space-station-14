@@ -32,13 +32,13 @@ namespace Content.Server.Starshine.WoundLicking
         public override void Initialize()
         {
             base.Initialize();
-            SubscribeLocalEvent<WoundLickingComponent, ComponentInit>(OnInit);
+            SubscribeLocalEvent<WoundLickingComponent, MapInitEvent>(OnMapInit);
             SubscribeLocalEvent<WoundLickingComponent, ComponentRemove>(OnRemove);
             SubscribeLocalEvent<WoundLickingComponent, WoundLickingDoAfterEvent>(OnDoAfter);
             SubscribeLocalEvent<WoundLickingComponent, WoundLickingActionEvent>(OnActionPerform);
         }
 
-        private void OnInit(EntityUid uid, WoundLickingComponent comp, ComponentInit args)
+        private void OnMapInit(EntityUid uid, WoundLickingComponent comp, MapInitEvent args)
         {
             _actionsSystem.AddAction(uid, ref comp.WoundLickingActionEntity, comp.WoundLickingAction);
         }

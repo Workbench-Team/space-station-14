@@ -5,14 +5,16 @@
   description: It's a box with basic internals inside.
   suffix: BlueShield
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskGasSwat
-    - id: EmergencyOxygenTankFilled
-    - id: SpaceMedipen
-    - id: EmergencyMedipen
-    - id: Flare
-    - id: FoodTinMRE
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasSwat
+        - id: EmergencyOxygenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodTinMRE
   - type: Sprite
     layers:
     - state: internals
@@ -22,14 +24,16 @@
   parent: BoxSurvivalBlueShield
   id: BoxSurvivalBlueShieldNitrogen
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskGasSwat
-    - id: EmergencyNitrogenTankFilled
-    - id: SpaceMedipen
-    - id: EmergencyMedipen
-    - id: Flare
-    - id: FoodTinMRE
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskGasSwat
+        - id: EmergencyNitrogenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: Flare
+        - id: FoodTinMRE
   - type: Label
     localizedLabel:: reagent-name-nitrogen
 
@@ -40,14 +44,16 @@
   description: It's a box with basic internals inside.
   suffix: MedSec
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskBreathMedicalSecurity
-    - id: EmergencyOxygenTankFilled
-    - id: SpaceMedipen
-    - id: EmergencyMedipen
-    - id: EmergencyMedipen
-    - id: FoodTinMRE
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathMedicalSecurity
+        - id: EmergencyOxygenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: EmergencyMedipen
+        - id: FoodTinMRE
   - type: Sprite
     layers:
     - state: internals
@@ -57,13 +63,15 @@
   parent: BoxSurvivalBrigmedic
   id: BoxSurvivalBrigmedicNitrogen
   components:
-  - type: StorageFill
-    contents:
-    - id: ClothingMaskBreathMedicalSecurity
-    - id: EmergencyNitrogenTankFilled
-    - id: SpaceMedipen
-    - id: EmergencyMedipen
-    - id: EmergencyMedipen
-    - id: FoodTinMRE
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: ClothingMaskBreathMedicalSecurity
+        - id: EmergencyNitrogenTankFilled
+        - id: SpaceMedipen
+        - id: EmergencyMedipen
+        - id: EmergencyMedipen
+        - id: FoodTinMRE
   - type: Label
     localizedLabel:: reagent-name-nitrogen

@@ -30,48 +30,56 @@
   parent: InjectorCase
   id: InjectorCaseCBURN
   components:
-  - type: StorageFill
-    contents:
-      - id: AmbuzolPlusMedipen
-        amount: 1
-      - id: AmbuzolMedipen
-        amount: 3
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: AmbuzolPlusMedipen
+          amount: 1
+        - id: AmbuzolMedipen
+          amount: 3
 
 - type: entity
   name: stimpack injector case
   parent: InjectorCase
   id: InjectorCaseStimpack
   components:
-  - type: StorageFill
-    contents:
-      - id: StimpackMini
-        amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: StimpackMini
+          amount: 6
 
 - type: entity
   name: injector case of luxury medipens
   parent: InjectorCase
   id: InjectorCaseLuxuryMedipen
   components:
-  - type: StorageFill
-    contents:
-      - id: LuxuryMedipen
-        amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: LuxuryMedipen
+          amount: 6
 
 - type: entity
   name: operative injector case
   parent: InjectorCase
   id: InjectorCaseNukeopMedic
   components:
-  - type: StorageFill
-    contents:
-      - id: BurnAutoInjector
-        amount: 2
-      - id: BruteAutoInjector
-        amount: 2
-      - id: AntiPoisonMedipen
-        amount: 1
-      - id: CombatMedipen
-        amount: 1
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: BurnAutoInjector
+          amount: 2
+        - id: BruteAutoInjector
+          amount: 2
+        - id: AntiPoisonMedipen
+          amount: 1
+        - id: CombatMedipen
+          amount: 1
 
 - type: entity
   name: box of medipens
@@ -93,7 +101,9 @@
   - type: Storage
     grid:
     - 0,0,5,1
-  - type: StorageFill
-    contents:
-      - id: TrackingImplanter
-        amount: 6
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: TrackingImplanter
+          amount: 6

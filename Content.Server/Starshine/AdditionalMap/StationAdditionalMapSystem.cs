@@ -8,6 +8,7 @@
 
 using Content.Server.Station.Events;
 using Content.Shared.Station.Components;
+using Content.Shared.Station.Events;
 using Robust.Server.GameObjects;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;

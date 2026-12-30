@@ -3,15 +3,17 @@
   id: CrateEngineeringTegCenter
   parent: CrateEngineeringSecure
   components:
-  - type: StorageFill
-    contents:
-      - id: TegCenter
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: TegCenter
 
 - type: entity
   name: Crate with circulator thermo electric generator
   id: CrateEngineeringTegCirculator
   parent: CrateEngineeringSecure
   components:
-  - type: StorageFill
-    contents:
-      - id: TegCirculator
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage:
+        id: TegCirculator

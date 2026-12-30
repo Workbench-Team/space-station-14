@@ -1,10 +1,10 @@
 using System.Numerics;
-using Content.Server.Atmos.EntitySystems; // Starshine-Using
 using Content.Server.Audio;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Shuttles.Components;
 using Content.Server.Temperature.Systems; // Starshine-Using
+using Content.Shared.Atmos.EntitySystems; // Starshine-Using
 using Content.Shared.Damage.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;

@@ -40,8 +40,9 @@
     sprite: Objects/Storage/Briefcases/blueshield_case.rsi
     layers:
       - state: icon
-  - type: SpawnItemsOnUse
-    items:
+  - type: SpawnTableOnUse
+    table: !type:AllSelector
+      children:
       - id: WeaponCaseAsh9
         orGroup: WeaponCaseRandom
       - id: WeaponCaseSaiga
